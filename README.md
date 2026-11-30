@@ -13,3 +13,5 @@ Nada entra aquí sin aprobación. El motor y los guiones viven en el repo privad
 | `anuncios/ad01/AD01_A_precio.mp4` | Anuncio Meta (clic a WhatsApp) · tu web, precio | 18,8 s | 14 MB | 28/11/2026 |
 | `anuncios/ad01/AD01_B_vitrina.mp4` | Anuncio Meta (clic a WhatsApp) · tu web, vitrina | 18,0 s | 13 MB | 28/11/2026 |
 | `anuncios/ad01/AD01_C_separa.mp4` | Anuncio Meta (clic a WhatsApp) · separa con S/ 50 | 18,65 s | 14 MB | 28/11/2026 |
+
+| `bot/edicion/edicion_1..5.jpg` | IA Impulso Digital · modo «Te edito tu video»: 5 imágenes (solo edición, voz, voz+imagen IA, packs, cómo funciona), 1080x1580, persona con emoción + logo + precios | — | ~0,3 MB c/u | 30/11/2026 |
