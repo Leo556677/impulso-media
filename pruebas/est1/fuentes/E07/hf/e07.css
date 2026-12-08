@@ -1,0 +1,30 @@
+/* E07 · Punto que une · piezas (va después de marca_impulso.css). Fondo hueso #F3EFE8, tinta #111, UN acento naranja #FF6A00.
+   Sin degradados, sin brillos, sin sombras difusas. Logo, rótulo y subtítulos se adaptan a fondo claro. */
+:root { --e07-hueso: #f3efe8; --e07-tinta: #111; --e07-naranja: #ff6a00; --e07-gris: #8a857b; --e07-linea: #d9d3c7; --e07-blanco: #fffdf9;
+  --sub-color: #111; --sub-activo: #e86000; --e07-naranja-txt: #e86000; }
+html, body { background: var(--e07-hueso); }
+#root { color: var(--e07-tinta); background: var(--e07-hueso); }
+.fondo-e07 { position: absolute; inset: 0; background: var(--e07-hueso); }
+.fondo-e07::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(17,17,17,.12) 1.6px, transparent 1.9px); background-size: 40px 40px; }
+#logo span { color: var(--e07-tinta); }
+#progreso { background: var(--e07-naranja); }
+.sub span { -webkit-text-stroke: 14px var(--e07-hueso); paint-order: stroke fill; }
+#punto { position: absolute; border-radius: 999px; background: var(--e07-naranja); z-index: 60; }
+.t-anton { font-family: "Anton"; text-transform: uppercase; line-height: 1; color: var(--e07-tinta); white-space: nowrap; text-align: center; }
+.naranja { color: var(--e07-naranja-txt); }
+.kicker { font-weight: 900; font-size: 40px; letter-spacing: .10em; text-transform: uppercase; color: var(--e07-tinta); white-space: nowrap; text-align: center; }
+.num7 { font-family: "Instrument Serif"; font-style: italic; font-size: 300px; line-height: 1; color: var(--e07-naranja-txt); }
+.burb { position: absolute; border-radius: 44px; font-weight: 800; font-size: 46px; line-height: 1.2; padding: 30px 40px; }
+.burb.pac { background: var(--e07-blanco); border: 4px solid var(--e07-tinta); border-bottom-left-radius: 10px; color: var(--e07-tinta); }
+.burb.due { background: var(--e07-tinta); color: var(--e07-hueso); border-bottom-right-radius: 10px; }
+.burb small { display: block; font-weight: 600; font-size: 28px; color: var(--e07-gris); margin-bottom: 8px; }
+.burb.due i { display: block; height: 18px; border-radius: 9px; background: rgba(243,239,232,.35); margin-top: 14px; }
+.pill7 { position: absolute; border-radius: 40px; background: var(--e07-blanco); border: 4px solid var(--e07-tinta); font-weight: 800; font-size: 50px; display: flex; align-items: center; justify-content: center; white-space: nowrap; color: var(--e07-tinta); }
+.pill7.ok { background: var(--e07-tinta); color: var(--e07-hueso); }
+.chip7 { position: absolute; border-radius: 999px; border: 4px solid var(--e07-tinta); background: var(--e07-blanco); font-weight: 900; font-size: 54px; display: flex; align-items: center; justify-content: center; white-space: nowrap; color: var(--e07-tinta); }
+.etq7 { position: absolute; font-weight: 800; font-size: 28px; letter-spacing: .12em; text-transform: uppercase; color: var(--e07-gris); white-space: nowrap; text-align: center; }
+.linea7 { position: absolute; background: var(--e07-naranja); border-radius: 8px; z-index: 55; }
+.tel7 { position: absolute; width: 440px; height: 900px; border-radius: 64px; padding: 16px; background: var(--e07-tinta); overflow: hidden; }
+.tel7 .pant { width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: #f6faf8; position: relative; }
+.tel7 .pant img { position: absolute; left: 0; top: 0; width: 100%; }
+.rot7 { position: absolute; padding: 8px 22px; border-radius: 30px; background: var(--amarillo); color: var(--k); font-weight: 900; font-size: 30px; letter-spacing: .06em; }

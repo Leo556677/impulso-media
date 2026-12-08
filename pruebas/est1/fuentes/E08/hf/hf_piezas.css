@@ -1,0 +1,103 @@
+/* Piezas del molde Atlas (14/11/2026) · 12 piezas + letra a mano. Marca Impulso. Todo en CSS/SVG de interfaz: nada de personas dibujadas. */
+@font-face { font-family: "Caveat"; font-weight: 700; src: url(fonts/caveat-latin-700-normal.woff) format("woff"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; src: url(fonts/ibm-plex-mono-latin-600-normal.woff) format("woff"); }
+.pz { position: absolute; font-family: "Montserrat", sans-serif; color: #fff; }
+.pz * { box-sizing: border-box; }
+.pz .ico { display: inline-block; vertical-align: middle; }
+.pz-glass { background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); border: 2px solid rgba(255,255,255,.28);
+  border-radius: 40px; backdrop-filter: blur(14px); box-shadow: 0 30px 80px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.35); }
+/* P1 suelo */
+.pz-suelo { left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+.pz-suelo .plano { position: absolute; left: -540px; top: 1060px; width: 2160px; height: 1900px; transform-origin: 50% 0; transform: perspective(900px) rotateX(68deg);
+  background-image: linear-gradient(rgba(232,0,111,.55) 3px, transparent 3px), linear-gradient(90deg, rgba(255,106,0,.45) 3px, transparent 3px); background-size: 120px 120px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000); mask-image: linear-gradient(180deg, transparent, #000 25%, #000); }
+.pz-suelo .luz { position: absolute; left: 0; top: 1020px; width: 1080px; height: 8px; background: linear-gradient(90deg, transparent, #ff6a00, #e8006f, transparent); filter: blur(5px); }
+.pz-suelo .p { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #ffd600; box-shadow: 0 0 14px #ffd600; }
+/* P2 buscador */
+.pz-busca { width: 960px; }
+.pz-busca .barra { display: flex; align-items: center; gap: 22px; height: 110px; padding: 0 36px; border-radius: 60px; background: #fff; color: #202124; font-size: 46px; font-weight: 600; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.pz-busca .res { margin-top: 26px; padding: 26px 34px; border-radius: 28px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.14); }
+.pz-busca .res b { display: block; font-size: 36px; color: #8ab4f8; }
+.pz-busca .res i { display: block; font-style: normal; font-size: 28px; color: rgba(255,255,255,.55); margin-top: 6px; }
+.pz-busca .res.top { background: linear-gradient(135deg, rgba(232,0,111,.35), rgba(255,106,0,.25)); border-color: #ffd600; }
+.pz-busca .res.top b { color: #fff; font-size: 42px; }
+.pz-busca .res.vacio { height: 118px; opacity: .45; }
+/* P3 terminal */
+.pz-term { width: 960px; border-radius: 36px; overflow: hidden; background: #0d1117; border: 2px solid rgba(255,255,255,.18); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.pz-term .tb { height: 70px; background: #161b22; display: flex; align-items: center; gap: 12px; padding: 0 26px; font-size: 26px; color: rgba(255,255,255,.55); }
+.pz-term .tb i { width: 20px; height: 20px; border-radius: 50%; display: block; }
+.pz-term .cuerpo { padding: 34px 38px; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 34px; line-height: 1.55; min-height: 560px; }
+.pz-term .l { white-space: pre; } .pz-term .ok { color: #25d366; } .pz-term .am { color: #ffd600; } .pz-term .rs { color: #ff6ba8; } .pz-term .gr { color: rgba(255,255,255,.45); }
+/* P4 rejilla de capturas */
+.pz-rej { width: 960px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.pz-rej .t { position: relative; height: 240px; border-radius: 26px; overflow: hidden; background: #1a1a22; border: 2px solid rgba(255,255,255,.2); }
+.pz-rej .t .bar { height: 44px; background: #26262f; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 20px; color: rgba(255,255,255,.55); }
+.pz-rej .t .bar i { width: 12px; height: 12px; border-radius: 50%; background: #555; display: block; }
+.pz-rej .t .tx { padding: 14px 20px; font-size: 24px; font-weight: 800; line-height: 1.25; color: rgba(255,255,255,.75); }
+.pz-rej .x { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(11,11,15,.55); }
+.pz-rej .x svg { width: 150px; height: 150px; }
+/* P5 Search Console */
+.pz-gsc { width: 960px; padding: 40px 44px; border-radius: 36px; background: #14141b; border: 2px solid rgba(255,255,255,.18); box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+.pz-gsc .cab { display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 800; }
+.pz-gsc .met { display: flex; gap: 22px; margin: 28px 0 10px; }
+.pz-gsc .m { flex: 1; padding: 22px 26px; border-radius: 24px; color: #0b0b0f; }
+.pz-gsc .m small { display: block; font-size: 24px; font-weight: 800; opacity: .8; }
+.pz-gsc .m b { display: block; font-family: "Anton"; font-size: 78px; font-weight: 400; line-height: 1.05; }
+.pz-gsc .m.a { background: #8ab4f8; } .pz-gsc .m.b { background: #ffd600; }
+.pz-gsc svg.curva { width: 100%; height: 300px; display: block; }
+.pz-lupa { position: absolute; width: 190px; height: 190px; }
+/* P6 gauge de vidrio */
+.pz-gauge { width: 760px; height: 560px; padding: 36px; text-align: center; }
+.pz-gauge svg { width: 100%; height: 380px; display: block; }
+.pz-gauge .num { position: absolute; left: 0; right: 0; top: 190px; font-family: "Anton"; font-size: 190px; line-height: 1; }
+.pz-gauge .eti { position: absolute; left: 0; right: 0; bottom: 38px; font-size: 38px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+/* P7 calendario + notificación */
+.pz-cal { width: 900px; padding: 36px; border-radius: 40px; background: #fff; color: #0b0b0f; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+.pz-cal .mes { font-family: "Anton"; font-size: 64px; text-transform: uppercase; display: flex; justify-content: space-between; }
+.pz-cal .dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 22px; text-align: center; font-weight: 800; font-size: 34px; }
+.pz-cal .dias .h { font-size: 24px; color: #8a8a96; } .pz-cal .dias .d { height: 92px; line-height: 92px; border-radius: 22px; } .pz-cal .dias .d.sel { background: linear-gradient(90deg,#e8006f,#ff6a00); color: #fff; }
+.pz-noti { width: 900px; padding: 26px 30px; border-radius: 34px; display: flex; gap: 24px; align-items: center; background: rgba(30,30,38,.92); border: 2px solid rgba(255,255,255,.2); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.pz-noti .lg { width: 96px; height: 96px; border-radius: 26px; background: #25d366; display: flex; align-items: center; justify-content: center; flex: none; }
+.pz-noti b { display: block; font-size: 34px; } .pz-noti span { display: block; font-size: 30px; color: rgba(255,255,255,.75); margin-top: 4px; }
+/* P8 comentarios + DM */
+.pz-com { width: 960px; }
+.pz-com .c { display: flex; gap: 22px; align-items: flex-start; padding: 24px 28px; margin-bottom: 18px; border-radius: 28px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18); font-size: 34px; font-weight: 600; }
+.pz-com .av { flex: none; width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: "Anton"; font-size: 38px; color: #0b0b0f; }
+.pz-com .c small { display: block; font-size: 24px; color: rgba(255,255,255,.55); font-weight: 800; }
+.pz-com .kw { background: #ffd600; color: #0b0b0f; padding: 0 12px; border-radius: 12px; font-weight: 900; }
+.pz-dm { margin-top: 30px; padding: 26px 30px; border-radius: 34px 34px 34px 8px; background: #25d366; color: #0b0b0f; font-size: 36px; font-weight: 800; width: 760px; }
+/* P9 tarjeta de repo / link */
+.pz-repo { width: 940px; padding: 40px 44px; border-radius: 36px; background: #0d1117; border: 2px solid rgba(255,255,255,.2); box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+.pz-repo .cab { display: flex; gap: 22px; align-items: center; font-size: 40px; font-weight: 800; }
+.pz-repo .desc { margin-top: 18px; font-size: 32px; color: rgba(255,255,255,.7); font-weight: 600; }
+.pz-repo .link { margin-top: 30px; display: flex; align-items: center; gap: 18px; padding: 22px 28px; border-radius: 22px; background: #161b22; font-family: "IBM Plex Mono", monospace; font-size: 30px; color: #8ab4f8; }
+.pz-repo .btn { margin-left: auto; padding: 14px 28px; border-radius: 16px; background: linear-gradient(90deg,#e8006f,#ff6a00); color: #fff; font-family: "Montserrat"; font-weight: 900; font-size: 28px; }
+/* P10 prueba social: contador + curva */
+.pz-prueba { width: 960px; text-align: center; }
+.pz-prueba .big { font-family: "Anton"; font-size: 260px; line-height: 1; background: linear-gradient(90deg,#ffd600,#ff6a00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pz-prueba .sub2 { font-size: 40px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.pz-prueba svg { width: 960px; height: 360px; display: block; margin-top: 10px; }
+/* P11 recibo */
+.pz-recibo { width: 800px; padding: 44px 48px 60px; background: #fffdf5; color: #1a1a1a; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 32px; box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 40px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 40px 100%; }
+.pz .sello { position: absolute; border: 8px solid #e8006f; color: #e8006f; font-family: "Anton"; font-size: 70px; padding: 4px 22px; border-radius: 12px; background: rgba(255,253,245,.9); }
+.pz-recibo h4 { font-family: "Anton"; font-weight: 400; font-size: 54px; text-align: center; letter-spacing: .08em; margin-bottom: 20px; }
+.pz-recibo .f { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 3px dashed #bbb; }
+.pz-recibo .tot { display: flex; justify-content: space-between; margin-top: 22px; font-size: 44px; font-weight: 600; }
+.pz-recibo .sello { position: absolute; border: 8px solid #e8006f; color: #e8006f; font-family: "Anton"; font-size: 70px; padding: 4px 22px; transform: rotate(-12deg); border-radius: 12px; }
+/* P12 verificador de densidad */
+.pz-dens { width: 940px; padding: 40px 44px; }
+.pz-dens .tit { font-size: 36px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 26px; }
+.pz-dens .r { display: flex; align-items: center; gap: 22px; margin-bottom: 22px; font-size: 32px; font-weight: 800; }
+.pz-dens .r .n { width: 270px; flex: none; }
+.pz-dens .r .pista { flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.14); overflow: hidden; }
+.pz-dens .r .rel { height: 100%; width: 100%; border-radius: 15px; background: linear-gradient(90deg,#e8006f,#ff6a00); transform-origin: 0 50%; }
+.pz-dens .r .ck { width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; flex: none; }
+/* P13 a mano */
+.pz-mano { font-family: "Caveat", cursive; font-weight: 700; font-size: 72px; color: #ffd600; line-height: 1.15; }
+.pz-mano .li { display: flex; align-items: center; gap: 26px; margin-bottom: 14px; }
+.pz-mano .cj { width: 62px; height: 62px; border: 6px solid #ffd600; border-radius: 12px; position: relative; flex: none; }
+.pz-mano .cj svg { position: absolute; left: -6px; top: -26px; width: 90px; height: 90px; }
+/* P14 mano con botón: foto recortada + contorno neón */
+.pz-boton { filter: drop-shadow(0 0 18px #e8006f) drop-shadow(0 0 40px #ff6a00); }
+.pz-boton img { display: block; width: 100%; }
