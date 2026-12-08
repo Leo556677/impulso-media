@@ -1,0 +1,16 @@
+/* E03 · Una sola forma · estilos (ficha en knowledge/05). Fondo negro #0B0B0F con brillo rosa suave, pieza blanca, acento rosa #E8006F, Montserrat. */
+.e03-fondo { position: absolute; inset: 0; background: #0b0b0f; overflow: hidden; }
+.e03-fondo .brillo { position: absolute; left: 140px; top: 520px; width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,0,111,.32), rgba(232,0,111,0) 68%); }
+/* La pieza: una sola, centrada; cambia de ancho, alto y radio (no animar left/top: la revisión lo marca) */
+.e03-pieza { position: absolute; left: 540px; background: #fff; color: #0b0b0f; overflow: hidden; border-radius: 70px; }
+.e03-pieza .cont { position: absolute; inset: 0; }
+.e03-boton { display: flex; align-items: center; justify-content: center; font-family: "Montserrat"; font-weight: 900; font-size: 44px; letter-spacing: -.01em; white-space: nowrap; }
+.e03-chip { position: absolute; font-family: "Montserrat"; font-weight: 900; font-size: 26px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 10px 22px 6px; border-radius: 30px; background: #e8006f; color: #fff; white-space: nowrap; }
+.e03-linea { position: absolute; left: 50px; font-family: "Montserrat"; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; }
+.e03-sub { position: absolute; height: 12px; background: #e8006f; border-radius: 6px; transform-origin: 0 50%; }
+.e03-burb { position: absolute; background: #fff; color: #0b0b0f; font-family: "Montserrat"; font-weight: 900; font-size: 74px; padding: 22px 46px 16px;
+  border-radius: 60px 60px 60px 14px; white-space: nowrap; }
+.e03-tit { position: absolute; font-family: "Montserrat"; font-weight: 900; letter-spacing: -.03em; text-transform: uppercase; color: #fff; white-space: nowrap; line-height: .95; text-align: center; }
+.e03-cursor { position: absolute; width: 70px; height: 70px; z-index: 30; }

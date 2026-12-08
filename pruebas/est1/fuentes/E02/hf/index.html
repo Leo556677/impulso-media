@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- EST-1 · MUESTRA E02 Golpe a golpe (08/12/2026). Sin voz, NO se publica. 7 partes de 2,6 s. Plano suizo, 120 BPM, Montserrat sola. -->
+<script src="gsap.min.js"></script>
+<script src="words.js"></script>
+<script src="hf_kit.js"></script>
+<script src="e02.js"></script>
+<link rel="stylesheet" href="marca_impulso.css" />
+<link rel="stylesheet" href="e02.css" />
+<script src="muestrario.js"></script>
+<style>
+  #root { background:#0b0b0f; }
+  .esc { position:absolute; inset:0; overflow:hidden; }
+  .cf { position:absolute; inset:0; }
+  .fr { position:absolute; left:0; width:1080px; height:300px; }
+  #tel4 { left:470px; top:690px; width:140px; height:140px; border-radius:70px; border:28px solid #0b0b0f; background:transparent; }
+  #tel4 .scr { inset:0; }
+  .duo img { filter: grayscale(1) contrast(1.15); }
+  .duo .tint { position:absolute; inset:0; background:#e8006f; mix-blend-mode:screen; opacity:.55; }
+  .capa { position:absolute; left:315px; top:440px; width:450px; height:930px; border-radius:56px; overflow:hidden; }
+  .capa img { width:100%; height:100%; object-fit:cover; object-position:top; }
+  .bar { position:absolute; bottom:560px; width:200px; transform-origin:50% 100%; }
+  .bar span { position:absolute; left:0; right:0; top:-120px; text-align:center; font:900 96px Montserrat; letter-spacing:-.04em; }
+  .bl { position:absolute; bottom:470px; width:200px; text-align:center; font:800 34px Montserrat; text-transform:uppercase; }
+  #logo, #rotulo, #progreso { z-index: 40; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20.4" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="mezcla" src="audio_mix.m4a" data-start="0" data-duration="20.4" data-volume="1"></audio>
+
+  <!-- 1 · Letras gigantes con su campo de color -->
+  <div id="s0" class="esc"><div id="f0" class="cf" style="background:#e8006f"></div>
+    <div id="t0a" class="e02-tit" style="left:90px;top:520px;font-size:230px;color:#f7f5f2;">¿PRE-</div>
+    <div id="t0b" class="e02-tit" style="left:90px;top:760px;font-size:230px;color:#0b0b0f;">CIO?</div></div>
+  <!-- 2 · Sello que cae girado -->
+  <div id="s1" class="esc"><div id="f1" class="cf" style="background:#ffd600"></div>
+    <div id="t1" class="e02-tit" style="left:90px;top:520px;font-size:120px;color:#0b0b0f;">RESPONDER<br>LO MISMO</div>
+    <div id="sel1" class="e02-sello" style="left:150px;top:900px;font-size:200px;background:#0b0b0f;color:#ffd600;">NUNCA</div></div>
+  <!-- 3 · Burbuja que se estira en franjas -->
+  <div id="s2" class="esc"><div class="cf" style="background:#0b0b0f"></div>
+    <div id="fa" class="fr" style="top:560px;background:#e8006f"></div><div id="fb" class="fr" style="top:860px;background:#ff6a00"></div><div id="fc" class="fr" style="top:1160px;background:#ffd600"></div>
+    <div id="b2" class="e02-burb izq" style="left:300px;top:820px;">¿precio?</div></div>
+  <!-- 4 · Círculo que se vuelve celular -->
+  <div id="s3" class="esc"><div class="cf" style="background:#f7f5f2"></div>
+    <div id="t3" class="e02-tit" style="left:90px;top:330px;font-size:140px;color:#0b0b0f;">TU NEG<span style="color:#f7f5f2">O</span>CIO</div>
+    <div id="tel4" class="e02-tel"><div id="scr4" class="scr duo"><img src="esencial.png" alt=""><div class="tint"></div></div></div></div>
+  <!-- 5 · Demo de 2D a 3D por capas -->
+  <div id="s4" class="esc"><div class="cf" style="background:#0b0b0f"></div>
+    <div id="cp1" class="capa duo" style="background:#e8006f"></div>
+    <div id="cp2" class="capa" style="background:#ff6a00"></div>
+    <div id="cp3" class="capa duo"><img src="esencial.png" alt=""><div class="tint"></div></div></div>
+  <!-- 6 · Barras de datos con contador -->
+  <div id="s5" class="esc"><div class="cf" style="background:#f7f5f2"></div>
+    <div id="t5" class="e02-tit" style="left:90px;top:330px;font-size:92px;color:#0b0b0f;">TOQUES HASTA<br>WHATSAPP</div>
+    <div id="g1" class="bar" style="left:120px;height:700px;background:#0b0b0f;"><span id="n1" style="color:#0b0b0f">7</span></div>
+    <div id="g2" class="bar" style="left:440px;height:300px;background:#ff6a00;"><span id="n2" style="color:#0b0b0f">3</span></div>
+    <div id="g3" class="bar" style="left:760px;height:100px;background:#e8006f;"><span id="n3" style="color:#0b0b0f">1</span></div>
+    <div class="bl" style="left:120px;color:#0b0b0f;">INSTAGRAM</div><div class="bl" style="left:440px;color:#0b0b0f;">CATÁLOGO</div><div class="bl" style="left:760px;color:#0b0b0f;">TU WEB</div></div>
+  <!-- 7 · Tachón + bucle -->
+  <div id="s6" class="esc"><div id="f6" class="cf" style="background:#ff6a00"></div>
+    <div id="t6" class="e02-tit" style="left:90px;top:560px;font-size:118px;color:#0b0b0f;">COPIAR Y<br>PEGAR<br>PRECIOS</div>
+    <div id="x6a" class="e02-tachon" style="left:80px;top:612px;width:700px;"></div>
+    <div id="x6b" class="e02-tachon" style="left:80px;top:718px;width:560px;"></div>
+    <div id="x6c" class="e02-tachon" style="left:80px;top:824px;width:660px;"></div>
+    <div id="t6b" class="e02-pill" style="left:90px;top:1060px;font-size:56px;background:#0b0b0f;color:#f7f5f2;">LA WEB LO RESPONDE</div></div>
+
+  <div id="progreso"></div>
+  <div id="logo"><img src="logo_badge.png" alt="" /><span>IMPULSO DIGITAL</span></div>
+  <div id="rotulo" class="rotulo">DEMO</div>
+</div>
+
+<script>
+const TOTAL = 20.4, T0 = 1.6, D = 2.6;
+const tl = gsap.timeline({ paused: true });
+const root = document.getElementById("root");
+const E = HF.E02.init(tl), C = E.C;
+HF.progreso(tl, "#progreso", TOTAL);
+const PARTES = [
+  { n: "Letras gigantes + campo", m: "el color barre y la palabra cae en el golpe" },
+  { n: "Sello que cae girado", m: "el sello NUNCA golpea y rebota corto" },
+  { n: "Burbuja → franjas", m: "la burbuja se estira en 3 franjas de color" },
+  { n: "Círculo → celular", m: "la O se vuelve celular con la web" },
+  { n: "Demo 2D → 3D", m: "la web gira y se separa en capas" },
+  { n: "Barras con contador", m: "barras que suben con su número" },
+  { n: "Tachón de golpe", m: "rayas rojas que tachan línea por línea" },
+];
+const A = i => T0 + i * D;
+M.portada(tl, root, "E02", "Golpe a golpe", "Plano suizo: campos de color, una sola letra, pasa algo en cada golpe (0,5 s). Sin brillos ni degradados.", PARTES.length, T0, TOTAL);
+M.partes(tl, root, "E02", PARTES, T0, D);
+PARTES.forEach((_, i) => { const s = "#s" + i; gsap.set(s, { autoAlpha: 0 }); tl.set(s, { autoAlpha: 1 }, A(i)); tl.set(s, { autoAlpha: 0 }, A(i) + D); });
+const oscuro = [true, false, true, false, true, false, false];
+PARTES.forEach((_, i) => E.marca(A(i), oscuro[i])); tl.set("#rotulo", { backgroundColor: "#0b0b0f", color: "#ffd600" }, A(1)); tl.set("#rotulo", { backgroundColor: "#ffd600", color: "#0b0b0f" }, A(2)); E.marca(0, false); E.marca(TOTAL - 0.45, false);
+
+/* 1 · campo rosa + palabra gigante en dos golpes */
+E.campo("#f0", A(0), "x");
+E.ent("#t0a", A(0) + 0.5, { y: 120 }); E.ent("#t0b", A(0) + 1.0, { y: 120 });
+E.latir("#t0b", A(0) + 1.5, A(0) + D, 1.05, A(0));
+/* 2 · campo amarillo + sello */
+E.campo("#f1", A(1), "y");
+E.ent("#t1", A(1) + 0.5, { x: -120, y: 0 });
+E.sello("#sel1", A(1) + 1.0, { r: -6 });
+E.latir("#sel1", A(1) + 1.5, A(1) + D, 1.04, A(1));
+/* 3 · burbuja que se estira en franjas */
+for (const f of ["#fa", "#fb", "#fc"]) gsap.set(f, { scaleX: 0, transformOrigin: "0% 50%" });
+E.ent("#b2", A(2) + 0.1, { s: 0.4 });
+tl.to("#b2", { scaleX: 3.4, scaleY: 0.4, duration: 0.3, ease: "expo.in" }, A(2) + 1.0);
+tl.set("#b2", { autoAlpha: 0 }, A(2) + 1.3);
+tl.to("#fa", { scaleX: 1, duration: 0.22, ease: "expo.out" }, A(2) + 1.3);
+tl.to("#fb", { scaleX: 1, duration: 0.22, ease: "expo.out" }, A(2) + 1.5);
+tl.to("#fc", { scaleX: 1, duration: 0.22, ease: "expo.out" }, A(2) + 1.8);
+/* 4 · la O es un anillo que se vuelve celular */
+E.ent("#t3", A(3) + 0.1, { y: 80 });
+gsap.set("#tel4", { autoAlpha: 0, scale: 0.4 }); gsap.set("#scr4", { clipPath: "inset(100% 0% 0% 0%)" });
+tl.set("#tel4", { autoAlpha: 1 }, A(3) + 0.5); tl.to("#tel4", { scale: 1, duration: 0.18, ease: "expo.out" }, A(3) + 0.5);
+tl.set("#tel4", { backgroundColor: C.k }, A(3) + 1.0);
+tl.to("#tel4", { x: -155, y: -50, width: 450, height: 900, borderRadius: 64, borderWidth: 16, duration: 0.45, ease: "expo.inOut" }, A(3) + 1.0);
+tl.to("#scr4", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "expo.out" }, A(3) + 1.45);
+tl.to("#t3", { y: -120, duration: 0.3, ease: "expo.inOut" }, A(3) + 1.0);
+/* 5 · 2D → 3D por capas */
+for (const c of ["#cp1", "#cp2", "#cp3"]) gsap.set(c, { transformPerspective: 1600, rotationY: 0, rotationX: 0, z: 0 });
+tl.to(["#cp1", "#cp2", "#cp3"], { rotationY: -38, rotationX: 18, duration: 0.5, ease: "expo.inOut" }, A(4) + 0.5);
+tl.to("#cp1", { x: -150, y: 90, duration: 0.45, ease: "expo.out" }, A(4) + 1.1);
+tl.to("#cp3", { x: 150, y: -90, duration: 0.45, ease: "expo.out" }, A(4) + 1.1);
+tl.to(["#cp1", "#cp2", "#cp3"], { rotationY: -30, duration: 0.5, ease: "power2.inOut" }, A(4) + 1.8);
+/* 6 · barras con contador (datos de ejemplo, DEMO) */
+E.ent("#t5", A(5) + 0.05, { y: 60 });
+["#g1", "#g2", "#g3"].forEach((g, i) => { gsap.set(g, { scaleY: 0 }); tl.to(g, { scaleY: 1, duration: 0.4, ease: "expo.out" }, A(5) + 0.5 + i * 0.5); });
+HF.contador(tl, "#n1", 0, 7, A(5) + 0.5, 0.4); HF.contador(tl, "#n2", 0, 3, A(5) + 1.0, 0.4); HF.contador(tl, "#n3", 0, 1, A(5) + 1.5, 0.3);
+E.latir("#g3", A(5) + 2.0, A(5) + D, 1.06, A(5));
+/* 7 · tachón línea por línea + respuesta; termina en el primer cuadro (bucle con la portada) */
+E.campo("#f6", A(6), "x-");
+E.ent("#t6", A(6) + 0.3, { y: 80 });
+E.tachon("#x6a", A(6) + 0.8); E.tachon("#x6b", A(6) + 1.0); E.tachon("#x6c", A(6) + 1.2);
+E.ent("#t6b", A(6) + 1.5, { x: -200, y: 0 });
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

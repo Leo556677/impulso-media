@@ -1,0 +1,20 @@
+/* E02 · Golpe a golpe · estilos planos (ficha en knowledge/05). Una sola letra: Montserrat 600–900. Sin brillos, degradados ni sombras. */
+.e02-campo { position: absolute; inset: 0; }
+.e02-num { position: absolute; font-family: "Montserrat"; font-weight: 900; line-height: .86; letter-spacing: -.05em; white-space: nowrap; }
+.e02-tit { position: absolute; font-family: "Montserrat"; font-weight: 900; line-height: .9; letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap; }
+.e02-sello { position: absolute; font-family: "Montserrat"; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap;
+  padding: 18px 40px 10px; line-height: 1; }
+.e02-tachon { position: absolute; height: 24px; background: #ff3b30; }
+.e02-pill { position: absolute; font-family: "Montserrat"; font-weight: 800; text-transform: uppercase; white-space: nowrap; padding: 14px 30px 10px; letter-spacing: .02em; }
+.e02-burb { position: absolute; background: #f7f5f2; color: #0b0b0f; font-weight: 900; font-size: 74px; letter-spacing: -.02em; white-space: nowrap;
+  padding: 22px 46px 16px; border-radius: 60px; }
+.e02-burb::after { content: ""; position: absolute; bottom: -18px; width: 44px; height: 44px; background: inherit; }
+.e02-burb.izq::after { left: 34px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.e02-burb.der::after { right: 34px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+/* Celular plano: cuerpo negro, borde de color si va sobre negro, pantalla con radio interior */
+.e02-tel { position: absolute; background: #0b0b0f; border-radius: 64px; }
+.e02-tel .scr { position: absolute; inset: 16px; border-radius: 48px; overflow: hidden; background: #0b0b0f; }
+.e02-tel .scr img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+/* Barra de pasos 01–05 */
+.e02-paso { position: absolute; top: 196px; width: 72px; height: 72px; background: #f7f5f2; color: #0b0b0f; border: 5px solid #0b0b0f;
+  font-weight: 900; font-size: 34px; display: flex; align-items: center; justify-content: center; }

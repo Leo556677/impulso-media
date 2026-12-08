@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- EST-1 · MUESTRA E03 Una sola forma (08/12/2026). Sin voz, NO se publica. 7 partes de 2,6 s. Una sola pieza blanca que nunca desaparece. -->
+<script src="gsap.min.js"></script>
+<script src="words.js"></script>
+<script src="hf_kit.js"></script>
+<script src="e03.js"></script>
+<link rel="stylesheet" href="marca_impulso.css" />
+<link rel="stylesheet" href="e03.css" />
+<script src="muestrario.js"></script>
+<style>
+  #pz { top:860px; width:720px; height:170px; border-radius:85px; z-index:10; }
+  .cont { display:flex; align-items:center; justify-content:center; font-family:Montserrat; font-weight:900; color:#0b0b0f; }
+  .dot { width:34px; height:34px; border-radius:50%; background:#e8006f; margin:0 10px; }
+  .wa { width:120px; height:120px; border-radius:50%; background:#25d366; display:flex; align-items:center; justify-content:center; font-size:64px; margin-right:34px; flex:none; }
+  .trk { position:absolute; left:80px; right:80px; top:190px; height:22px; border-radius:11px; background:#e9e6e2; }
+  .trkOn { position:absolute; left:80px; top:190px; height:22px; width:0; border-radius:11px; background:#e8006f; }
+  .knob { position:absolute; left:58px; top:168px; width:66px; height:66px; border-radius:33px; background:#fff; border:6px solid #e8006f; box-sizing:border-box; }
+  .sw { position:absolute; right:56px; top:70px; width:220px; height:120px; border-radius:60px; background:#3a3a40; }
+  .swk { position:absolute; left:12px; top:12px; width:96px; height:96px; border-radius:48px; background:#fff; }
+  .tab { position:absolute; top:0; height:200px; width:300px; display:flex; align-items:center; justify-content:center; font:900 46px Montserrat; z-index:2; }
+  .liq { position:absolute; left:20px; top:30px; width:260px; height:140px; border-radius:70px; background:#e8006f; z-index:1; }
+  .bus { position:absolute; left:40px; right:40px; top:40px; height:120px; border-radius:60px; background:#f1eee9; display:flex; align-items:center; padding:0 36px; font:800 48px Montserrat; gap:24px; }
+  .kbd { font:900 30px Montserrat; padding:8px 14px; border-radius:12px; background:#0b0b0f; color:#fff; }
+  .res { position:absolute; left:60px; right:60px; height:100px; border-bottom:2px solid #eee; display:flex; align-items:center; font:800 44px Montserrat; gap:24px; }
+  .res i { font-style:normal; color:#e8006f; }
+  #logo, #rotulo, #progreso { z-index: 40; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20.4" data-width="1080" data-height="1920" data-fps="30">
+  <div class="e03-fondo" id="fondo"><div class="brillo"></div></div>
+  <audio id="mezcla" src="audio_mix.m4a" data-start="0" data-duration="20.4" data-volume="1"></audio>
+
+  <div id="pz" class="e03-pieza">
+    <div id="k0" class="cont" style="font-size:56px;">Pedir propuesta</div>
+    <div id="k0b" class="cont"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div></div>
+    <div id="k0c" class="cont" style="font-size:110px;color:#e8006f;">✓</div>
+    <div id="k1" class="cont" style="justify-content:flex-start;padding-left:50px;"><div class="wa">💬</div><div style="text-align:left;"><div style="font-size:48px;">Nueva consulta</div><div style="font:700 36px Montserrat;color:#555;margin-top:8px;">¿Hacen envíos a Lima?</div></div></div>
+    <div id="k2" class="cont" style="display:block;"><div style="position:absolute;left:80px;top:60px;font:900 50px Montserrat;">Fotos en tu web: <span id="n2" style="color:#e8006f">10</span></div>
+      <div class="trk"></div><div id="on2" class="trkOn"></div><div id="kn2" class="knob"></div></div>
+    <div id="k3" class="cont" style="display:block;"><div style="position:absolute;left:56px;top:100px;font:900 44px Montserrat;">Mostrar horario</div><div id="sw3" class="sw"><div id="swk3" class="swk"></div></div></div>
+    <div id="k4" class="cont" style="display:block;"><div id="liq4" class="liq"></div><div id="ta" class="tab" style="left:0;color:#fff;">Tortas</div><div id="tb" class="tab" style="left:300px;">Alfajores</div><div id="tc" class="tab" style="left:600px;">Horario</div></div>
+    <div id="k6" class="cont" style="font-size:56px;">Pedir propuesta</div>
+    <div id="k5" class="cont" style="display:block;"><div class="bus"><span class="kbd">⌘K</span><span id="q5"></span></div>
+      <div id="r1" class="res" style="top:190px;">🍫 <span>Torta de <i>chocolate</i></span></div>
+      <div id="r2" class="res" style="top:300px;">🍰 <span>Cheesecake</span></div>
+      <div id="r3" class="res" style="top:410px;">🍪 <span>Alfajores</span></div></div>
+  </div>
+  <svg id="cur" class="e03-cursor" viewBox="0 0 70 70" style="left:0; top:0;"><path d="M8 6 L8 52 L21 40 L30 62 L40 58 L31 37 L49 37 Z" fill="#0b0b0f" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>
+
+  <div id="progreso"></div>
+  <div id="logo"><img src="logo_badge.png" alt="" /><span>IMPULSO DIGITAL</span></div>
+  <div id="rotulo" class="rotulo">DEMO</div>
+</div>
+
+<script>
+const TOTAL = 20.4, T0 = 1.6, D = 2.6;
+const tl = gsap.timeline({ paused: true });
+const root = document.getElementById("root");
+const E3 = HF.E03.init(tl);
+HF.progreso(tl, "#progreso", TOTAL);
+gsap.set("#pz", { xPercent: -50, yPercent: -50 });
+const PARTES = [
+  { n: "Botón → cargando → ✓", m: "la misma pieza cambia de forma con el clic" },
+  { n: "Isla de aviso", m: "se estira en una notificación y vibra" },
+  { n: "Deslizador que rebota", m: "la perilla llega al tope, se estira y rebota" },
+  { n: "Interruptor elástico", m: "la perilla se alarga mientras viaja" },
+  { n: "Pestañas líquidas", m: "el indicador rosa se estira de una a otra" },
+  { n: "Buscador que filtra", m: "escribe y la lista se reduce sola" },
+  { n: "Vuelta al botón", m: "todo vuelve al primer botón (bucle)" },
+];
+const A = i => T0 + i * D;
+M.portada(tl, root, "E03", "Una sola forma", "Una sola pieza blanca que nunca desaparece: se estira y cambia para ser cada pantalla. Resortes reales y cursor.", PARTES.length, T0, TOTAL);
+M.partes(tl, root, "E03", PARTES, T0, D);
+
+const K = ["#k6", "#k0b", "#k0c", "#k1", "#k2", "#k3", "#k4", "#k5"]; K.forEach(k => gsap.set(k, { autoAlpha: 0 }));
+gsap.set("#pz", { autoAlpha: 0, scale: 0.6 }); tl.to("#pz", { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, A(0));
+tl.to("#pz", { autoAlpha: 0, duration: 0.2 }, TOTAL - 0.5);
+
+/* cursor: viaja suave, se encoge al hacer clic */
+gsap.set("#cur", { autoAlpha: 0 });
+const clic = t => { tl.to("#cur", { scale: 0.8, duration: 0.08, ease: "power2.out" }, t); tl.to("#cur", { scale: 1, duration: 0.15, ease: "power2.out" }, t + 0.08); };
+E3.cursor("#cur", [[900, 1300, A(0) + 0.1], [560, 860, A(0) + 0.6]]); clic(A(0) + 0.65);
+tl.to("#cur", { x: 960, y: 1400, duration: 0.5, ease: "power2.inOut" }, A(0) + 0.9);
+
+/* 1 · botón → cargando → ✓ */
+tl.to("#pz", { scale: 0.94, duration: 0.08 }, A(0) + 0.65); tl.to("#pz", { scale: 1, duration: 0.2, ease: "back.out(2)" }, A(0) + 0.73);
+E3.forma("#pz", A(0) + 0.8, { w: 170, h: 170, r: 85, d: 0.45 }); E3.cont("#k0", "#k0b", A(0) + 0.8);
+[["#d1", 0], ["#d2", 0.12], ["#d3", 0.24]].forEach(([d, o]) => { for (let k = 0; k < 3; k++) { tl.to(d, { y: -22, duration: 0.14, ease: "power2.out" }, A(0) + 1.0 + o + k * 0.3); tl.to(d, { y: 0, duration: 0.14, ease: "power2.in" }, A(0) + 1.14 + o + k * 0.3); } });
+E3.cont("#k0b", "#k0c", A(0) + 1.9); tl.fromTo("#k0c", { scale: 0.3 }, { scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, A(0) + 1.95);
+/* 2 · isla */
+E3.forma("#pz", A(1), { w: 900, h: 220, r: 110, d: 0.55 }); E3.cont("#k0c", "#k1", A(1) + 0.15);
+E3.vibrar("#pz", A(1) + 0.9, A(1) + 1.3);
+/* 3 · deslizador con rebote al pasar el tope */
+E3.forma("#pz", A(2), { w: 900, h: 300, r: 60, d: 0.5 }); E3.cont("#k1", "#k2", A(2) + 0.1);
+tl.to("#kn2", { x: 700, duration: 1.2, ease: "power2.inOut" }, A(2) + 0.6);
+tl.to("#on2", { width: 740, duration: 1.2, ease: "power2.inOut" }, A(2) + 0.6);
+HF.contador(tl, "#n2", 10, 40, A(2) + 0.6, 1.2);
+tl.to("#kn2", { scaleX: 1.5, x: 720, duration: 0.15, ease: "power2.out" }, A(2) + 1.8);
+tl.to("#kn2", { scaleX: 1, x: 700, duration: 0.4, ease: "back.out(3)" }, A(2) + 1.95);
+/* 4 · interruptor elástico */
+E3.forma("#pz", A(3), { w: 800, h: 260, r: 130, d: 0.5 }); E3.cont("#k2", "#k3", A(3) + 0.1);
+E3.cursor("#cur", [[960, 1400, A(3) + 0.2], [840, 900, A(3) + 0.8]]); clic(A(3) + 0.85);
+tl.to("#swk3", { width: 150, duration: 0.18, ease: "power2.out" }, A(3) + 0.9);
+tl.to("#swk3", { x: 100, width: 96, duration: 0.4, ease: "back.out(1.8)" }, A(3) + 1.08);
+tl.to("#sw3", { backgroundColor: "#e8006f", duration: 0.3 }, A(3) + 0.95);
+tl.to("#cur", { x: 960, y: 1400, duration: 0.5, ease: "power2.inOut" }, A(3) + 1.8);
+/* 5 · pestañas con indicador líquido */
+E3.forma("#pz", A(4), { w: 900, h: 200, r: 100, d: 0.5 }); E3.cont("#k3", "#k4", A(4) + 0.1);
+tl.to("#liq4", { width: 560, duration: 0.25, ease: "power2.in" }, A(4) + 0.8);
+tl.to("#liq4", { x: 300, width: 260, duration: 0.3, ease: "back.out(1.6)" }, A(4) + 1.05);
+tl.to("#ta", { color: "#0b0b0f", duration: 0.1 }, A(4) + 0.95); tl.to("#tb", { color: "#fff", duration: 0.1 }, A(4) + 1.05);
+tl.to("#liq4", { width: 560, duration: 0.25, ease: "power2.in" }, A(4) + 1.7);
+tl.to("#liq4", { x: 600, width: 260, duration: 0.3, ease: "back.out(1.6)" }, A(4) + 1.95);
+tl.to("#tb", { color: "#0b0b0f", duration: 0.1 }, A(4) + 1.85); tl.to("#tc", { color: "#fff", duration: 0.1 }, A(4) + 1.95);
+/* 6 · buscador ⌘K que escribe y filtra */
+E3.forma("#pz", A(5), { w: 900, h: 560, r: 50, d: 0.55 }); E3.cont("#k4", "#k5", A(5) + 0.15);
+HF.escribir(tl, "#q5", "chocolate", A(5) + 0.5, A(5) + 1.4);
+tl.to(["#r2", "#r3"], { autoAlpha: 0, x: 60, duration: 0.2, stagger: 0.08 }, A(5) + 1.5);
+tl.to("#r1", { backgroundColor: "#fff3f8", duration: 0.2 }, A(5) + 1.6);
+/* 7 · vuelve al botón (bucle) */
+E3.forma("#pz", A(6), { w: 720, h: 170, r: 85, d: 0.55 }); E3.cont("#k5", "#k6", A(6) + 0.15);
+E3.cursor("#cur", [[960, 1400, A(6) + 0.6], [560, 860, A(6) + 1.3]]); clic(A(6) + 1.4);
+tl.to("#pz", { scale: 0.94, duration: 0.08 }, A(6) + 1.4); tl.to("#pz", { scale: 1, duration: 0.2, ease: "back.out(2)" }, A(6) + 1.48);
+tl.to("#cur", { autoAlpha: 0, duration: 0.2 }, A(6) + 2.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
