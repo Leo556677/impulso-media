@@ -1,0 +1,90 @@
+/* E06 · Pelota guía · piezas de interfaz (va después de marca_impulso.css)
+   Negro con cuadrícula de puntos fina, controles gris carbón, texto blanco nítido, UN acento (rosa de Impulso) y una pelota blanca.
+   Sin brillos sobre las piezas (la luz de marca va solo de fondo y muy suave), sin partículas, sombras cortas. */
+:root { --e06-carbon: #2a2a33; --e06-tarjeta: #141419; --e06-borde: #26262f; --e06-gris: #8d8d99; --e06-visto: #53bdeb; }
+
+/* Fondo fijo (no se mueve con la cámara): negro + luz de marca muy suave */
+.fondo-e06 { position: absolute; inset: 0; background:
+  radial-gradient(800px 800px at 12% 10%, rgba(232,0,111,.13), transparent 70%),
+  radial-gradient(900px 900px at 92% 88%, rgba(255,106,0,.10), transparent 70%), #0b0b0f; }
+
+/* Cámara y mundo: #cam recibe la única transformación; todo lo demás se posiciona en coordenadas del mundo */
+#cam { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; }
+#mundo { position: absolute; left: 0; top: 0; }
+#mundo > * { position: absolute; }
+.e06-puntos { left: -3000px; top: -2000px; width: 8000px; height: 9000px;
+  background-image: radial-gradient(rgba(255,255,255,.13) 2px, transparent 2.6px); background-size: 40px 40px; }
+
+/* La pelota (y el cursor real, solo al inicio) */
+.e06-bola { position: absolute; left: -42px; top: -42px; width: 84px; height: 84px; box-sizing: border-box; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #4b4b55 0%, #1a1a1d 55%, #0c0c0e 100%); border: 6px solid #e8006f;
+  box-shadow: 0 0 20px rgba(232,0,111,.8), 0 0 44px rgba(255,106,0,.35), 0 8px 18px rgba(0,0,0,.35); transform-origin: 50% 50%; z-index: 50; }
+/* Polvillo brillante de la bolita (chasquido de Thanos, Leo 01/12/2026): piezas pequeñas que se deshacen y suben como ceniza */
+.im-polvo { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; opacity: 0; pointer-events: none; }
+#bolaS { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 7; pointer-events: none; }
+.e06-cursor { position: absolute; left: 0; top: 0; width: 56px; height: 70px; z-index: 60; transform-origin: 0 0; }
+
+/* Tarjetas y textos */
+.e06-tarjeta { background: var(--e06-tarjeta); border: 2px solid var(--e06-borde); border-radius: 40px; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+.e06-gris { color: var(--e06-gris); }
+.e06-mono { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Interruptor: pista 148×84 con perilla blanca de 64 px (mismo tamaño que la pelota) */
+.e06-int { width: 148px; height: 84px; border-radius: 42px; background: var(--e06-carbon); }
+.e06-int .perilla { position: absolute; left: 10px; top: 10px; width: 64px; height: 64px; border-radius: 50%; background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+
+/* Chip-interruptor: píldora con un hueco a la izquierda donde cae la pelota; se enciende en rosa */
+.e06-chip { height: 96px; border-radius: 48px; background: var(--e06-carbon); display: flex; align-items: center; gap: 22px;
+  padding: 0 34px 0 16px; font-weight: 900; font-size: 42px; letter-spacing: .02em; white-space: nowrap; }
+.e06-chip .hueco { width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,.35); flex: none; }
+.e06-chip .luz { position: absolute; inset: 0; border-radius: inherit; background: var(--rosa); opacity: 0; }
+.e06-chip > span, .e06-chip > i { position: relative; }
+.e06-chip i { font-style: normal; }
+
+/* Burbujas de chat genéricas (no copian la interfaz de ninguna app) */
+.e06-burb { border-radius: 40px 40px 40px 12px; background: #fff; color: #0b0b0f; font-weight: 800; padding: 22px 30px; }
+.e06-burb.yo { border-radius: 40px 40px 12px 40px; background: var(--e06-carbon); color: #fff; }
+.e06-burb .hora { display: flex; justify-content: flex-end; align-items: center; gap: 10px; font-weight: 600; font-size: 28px; color: var(--e06-gris); margin-top: 6px; }
+.e06-burb b.dato { font-weight: 900; color: var(--amarillo); }
+/* Subrayado rosa que avanza mientras se dice la frase (también cuando la frase ocupa varias líneas) */
+.e06-burb .resalta { background-image: linear-gradient(var(--rosa), var(--rosa)); background-repeat: no-repeat; background-position: 0 96%;
+  background-size: calc(var(--sub, 0) * 100%) 6px; }
+
+/* Rótulo chico dentro del mundo (EJEMPLO / ILUSTRATIVO) */
+.e06-tag { height: 54px; padding: 0 20px; border-radius: 27px; background: var(--amarillo); color: #0b0b0f; font-weight: 900; font-size: 30px;
+  letter-spacing: .08em; display: flex; align-items: center; white-space: nowrap; }
+
+/* Deslizador */
+.e06-pista { height: 16px; border-radius: 8px; background: var(--e06-carbon); }
+.e06-pista .lleno { position: absolute; left: 0; top: 0; height: 16px; border-radius: 8px; background: var(--rosa); transform-origin: 0 50%; }
+.e06-valor { width: 120px; height: 76px; margin-left: -60px; border-radius: 22px; background: var(--e06-carbon); display: flex; align-items: center;
+  justify-content: center; font-weight: 900; font-size: 46px; }
+.e06-valor::after { content: ""; position: absolute; left: 50%; bottom: -12px; margin-left: -12px; border: 12px solid transparent;
+  border-bottom: 0; border-top-color: var(--e06-carbon); }
+
+
+/* ===== FONDOS (knowledge/61, Leo 01/12/2026) =====
+   Base BLANCO con efectos (B1-B8). Negro (N1-N6) SOLO excepcional, con data-fondo-razon en #root.
+   Aproximaciones en CSS de los 14 fondos aprobados (imagenes de ChatGPT Work); sin fondos planos. */
+.fondo-e06.f-b1 { background: radial-gradient(900px 700px at 20% 12%, rgba(255,255,255,.95), transparent 70%), repeating-linear-gradient(115deg, rgba(35,35,34,.03) 0 3px, transparent 3px 11px), #f3f0eb; }
+.fondo-e06.f-b2 { background: linear-gradient(rgba(35,35,34,.07) 2px, transparent 2px) 0 0/64px 64px, linear-gradient(90deg, rgba(35,35,34,.07) 2px, transparent 2px) 0 0/64px 64px, #faf5ea; }
+.fondo-e06.f-b3 { background: radial-gradient(rgba(234,3,106,.16) 7px, transparent 8px) 0 0/58px 58px, radial-gradient(rgba(253,98,2,.12) 5px, transparent 6px) 29px 29px/58px 58px, #fff; }
+.fondo-e06.f-b4 { background: radial-gradient(rgba(35,35,34,.05) 1px, transparent 1.6px) 0 0/7px 7px, radial-gradient(900px 900px at 50% 40%, #f7f2ea, #ece5d9); }
+.fondo-e06.f-b5 { background: radial-gradient(1000px 900px at 50% 28%, #ffe1ee, #fff3f8 70%); }
+.fondo-e06.f-b6 { background: radial-gradient(800px 700px at 50% 88%, rgba(253,98,2,.26), rgba(234,3,106,.13) 45%, transparent 72%), #fff; }
+.fondo-e06.f-b7 { background: repeating-linear-gradient(90deg, rgba(234,3,106,.06) 0 44px, transparent 44px 88px), #fff; }
+.fondo-e06.f-b8 { background: radial-gradient(700px 700px at 15% 20%, rgba(234,3,106,.16), transparent 70%), radial-gradient(800px 800px at 90% 40%, rgba(253,98,2,.15), transparent 70%), radial-gradient(800px 800px at 40% 95%, rgba(160,120,255,.14), transparent 70%), #fff; }
+.fondo-e06.f-n1 { background: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1.6px) 0 0/6px 6px, #0b0b0f; }
+.fondo-e06.f-n2 { background: radial-gradient(900px 800px at 50% 85%, rgba(253,98,2,.4), rgba(234,3,106,.22) 45%, transparent 72%), #0b0b0f; }
+.fondo-e06.f-n3 { background: linear-gradient(rgba(234,3,106,.10) 2px, transparent 2px) 0 0/80px 80px, linear-gradient(90deg, rgba(234,3,106,.10) 2px, transparent 2px) 0 0/80px 80px, #0b0b0f; }
+.fondo-e06.f-n4 { background: radial-gradient(rgba(255,255,255,.7) 1.5px, transparent 2px) 0 0/140px 140px, radial-gradient(rgba(255,255,255,.4) 1px, transparent 1.6px) 60px 70px/90px 90px, #0b0b0f; }
+.fondo-e06.f-n5 { background: radial-gradient(900px 900px at 30% 30%, rgba(234,3,106,.32), transparent 70%), radial-gradient(800px 800px at 80% 75%, rgba(253,98,2,.2), transparent 70%), #0b0b0f; }
+.fondo-e06.f-n6 { background: repeating-linear-gradient(100deg, rgba(234,3,106,.10) 0 4px, transparent 4px 60px), #0b0b0f; }
+/* Sobre fondo CLARO: la pelota blanca pasa a carbon y los textos grises se oscurecen */
+
+#root[data-fondo^="B"] .e06-gris { color: #5b5b66; }
+
+/* ISLAS (knowledge/62): panel con fondo propio dentro del mundo; el mar fijo (f-mar) va detrás */
+.isla { position: absolute !important; inset: auto; border-radius: 140px; box-shadow: 0 30px 90px rgba(234,3,106,.22), 0 0 0 10px rgba(255,255,255,.9); overflow: hidden; z-index: 0; }
+.fondo-e06.f-mar { background: radial-gradient(rgba(234,3,106,.14) 3px, transparent 4px) 0 0/44px 44px, linear-gradient(180deg, #ffe9f3, #fff4e8); }

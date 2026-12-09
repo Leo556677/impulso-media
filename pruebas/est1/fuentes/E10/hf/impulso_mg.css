@@ -1,0 +1,26 @@
+/* E06 IMPULSO · estilos de impulso_mg.js (Leo, 01/12/2026; knowledge/62). */
+/* B · luces navideñas: focos de colores que parpadean en grupos (ver IM.lucesRender) */
+#garl { top: 0; height: 110px; z-index: 6; }
+.im-luz { position: absolute; width: 30px; height: 42px; margin-left: -15px; }
+.im-luz::before { content: ""; position: absolute; left: 8px; top: -10px; width: 14px; height: 13px; background: #2b2b34; border-radius: 3px; }
+.im-luz i { position: absolute; inset: 0; border-radius: 15px 15px 19px 19px; background: var(--c); }
+.im-luz i::after { content: ""; position: absolute; left: 7px; top: 6px; width: 7px; height: 12px; border-radius: 5px; background: rgba(255,255,255,.55); }
+/* C · motion graphics de pantalla (capa #mgc, entre #fx y las palabras clave) */
+#mgc { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.im-mg { position: absolute; transform-origin: 50% 50%; will-change: transform, opacity; }
+/* D · navegador con web real */
+.im-nav { position: absolute; border-radius: 44px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(35,35,34,.45); border: 12px solid #2b2b34; box-sizing: border-box; }
+.im-nav-bar { position: absolute; left: 0; top: 0; width: 100%; height: 118px; background: #202c33; display: flex; align-items: center; gap: 14px; padding: 0 26px; box-sizing: border-box; z-index: 2; }
+.im-nav-bar > i { width: 26px; height: 26px; border-radius: 50%; flex: none; }
+.im-nav-bar .url { margin-left: 10px; }
+.im-nav-vp { position: absolute; left: 0; top: 118px; right: 0; bottom: 0; overflow: hidden; background: #fff; }
+/* E · chat real: el check doble va JUNTO y se vuelve azul al leerse */
+.im-bb { box-sizing: border-box; padding-top: 12px; }
+.im-bb .hr { right: 20px; bottom: 6px; }
+/* F · hielo */
+.im-hielo { position: absolute; border-radius: 84px; overflow: visible; z-index: 40; pointer-events: none; }
+.im-hielo .g { position: absolute; inset: 0; border-radius: 84px; background: linear-gradient(135deg, rgba(170,225,255,.82), rgba(120,190,255,.5) 42%, rgba(225,247,255,.85)); box-shadow: inset 0 0 90px rgba(255,255,255,.75); }
+.im-hielo .ca { transform-box: fill-box; transform-origin: 50% 0; }
+
+.im-nav .url span{font-size:32px;}
+.wabtn span{font-size:52px;}

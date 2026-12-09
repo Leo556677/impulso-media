@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Muestra MG21 · Impulso</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff)}
+@font-face{font-family:Serif;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff)}
+@font-face{font-family:Mont;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff)}
+@font-face{font-family:Mono;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2)}
+:root{--mag:#EA036A;--nar:#FD6202;--cor:#F03030;--car:#232322;--crema:#F7F3EE}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000}
+#st{position:relative;width:540px;height:960px;overflow:hidden;font-family:Mont,sans-serif;font-weight:800}
+.abs{position:absolute}
+#bgD{inset:0;background:#0B0B0F}
+#bgD .g1{left:-120px;top:520px;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(234,3,106,.28),rgba(253,98,2,.10) 40%,transparent 70%)}
+#bgD .g2{left:200px;top:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(253,98,2,.12),transparent 70%)}
+#bgL{inset:0;background:var(--crema);opacity:0}
+#bgL .g1{left:160px;top:560px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(253,98,2,.22),rgba(234,3,106,.08) 45%,transparent 70%)}
+#bgL .g2{left:-200px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(234,3,106,.10),transparent 70%)}
+#fx{left:0;top:0;width:540px;height:960px;pointer-events:none}
+#ball{left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;will-change:transform}
+#ball .st,#ball .sq{width:100%;height:100%}
+#ball .core{width:100%;height:100%;border-radius:50%;
+ background:radial-gradient(circle at 34% 28%,#8d8d96 0%,#3a3a40 18%,#232322 42%,#050506 100%);
+ border:2.5px solid var(--mag);
+ box-shadow:0 0 14px rgba(234,3,106,.85),0 0 32px rgba(234,3,106,.35),inset -4px -6px 10px rgba(0,0,0,.6)}
+#ball .shine{position:absolute;left:10px;top:7px;width:11px;height:7px;border-radius:50%;background:rgba(255,255,255,.85);filter:blur(1px);transform:rotate(-25deg)}
+.kar{left:30px;right:30px;text-align:center;font-size:27px;line-height:1.25;letter-spacing:-.2px}
+.kar span{display:inline-block;margin:0 4px}
+.mono{font-family:Mono;font-weight:500}
+.anton{font-family:Anton;font-weight:400}
+.serif{font-family:Serif;font-style:italic;font-weight:400}
+.tag{font-family:Mono;font-size:11px;letter-spacing:1px;padding:3px 9px;border-radius:20px}
+.card{background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.lbl{font-family:Mono;font-size:10px;letter-spacing:1px;color:#8a8a90}
+#marca{left:16px;top:16px;font-size:9px;color:rgba(255,255,255,.55);letter-spacing:1.2px}
+.wa{background:#25D366;color:#fff;border-radius:40px;display:flex;align-items:center;gap:8px;padding:10px 18px;font-size:15px}
+.wa img{width:20px;height:20px}
+</style><style>#lab{position:absolute;left:50%;top:112px;transform:translateX(-50%);background:#232322;color:#fff;font:800 14px/1 Mont,sans-serif;letter-spacing:.4px;padding:8px 14px;border-radius:20px;white-space:nowrap;border:2px solid #EA036A;z-index:50;opacity:0}</style></head><body>
+<div id="st">
+ <div id="bgD" class="abs"><div class="abs g1"></div><div class="abs g2"></div></div>
+ <div id="bgL" class="abs"><div class="abs g1"></div><div class="abs g2"></div></div>
+
+ <!-- piso -->
+ <div id="floor" class="abs" style="left:60px;width:420px;top:582px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(234,3,106,.8),transparent);opacity:0"></div>
+ <div id="rip" class="abs" style="left:230px;top:572px;width:80px;height:20px;border:1.5px solid var(--mag);border-radius:50%;opacity:0"></div>
+
+ <!-- S2 cuadrado robótico -->
+ <div id="sq" class="abs" style="left:205px;top:420px;width:130px;height:130px;border-radius:30px;background:linear-gradient(135deg,var(--mag),var(--nar));opacity:0;box-shadow:0 20px 50px rgba(234,3,106,.35)">
+  <svg viewBox="0 0 24 24" style="position:absolute;left:35px;top:35px;width:60px;height:60px" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#fff"/></svg>
+ </div>
+ <div id="sqtag" class="abs tag mono" style="left:200px;top:580px;width:140px;text-align:center;color:#fff;background:rgba(255,255,255,.08);opacity:0">ease: linear</div>
+
+ <!-- S3 Google -->
+ <div id="gwrap" class="abs" style="left:40px;top:420px;width:460px;height:200px;perspective:800px;opacity:0">
+  <div id="gbar" style="transform:rotateX(16deg) rotateY(-14deg);transform-origin:50% 50%">
+   <div class="card" style="height:62px;border-radius:40px;display:flex;align-items:center;padding:0 20px;gap:12px">
+    <span class="anton" style="font-family:Arial;font-weight:900;font-size:26px"><b style="color:#4285F4">G</b></span>
+    <span id="gtxt" style="font-family:Mont;font-size:19px;color:#202124;font-weight:800"></span><span id="gcur" style="width:2px;height:24px;background:#202124"></span>
+   </div>
+   <div id="gres" class="card" style="margin-top:14px;padding:16px 20px;border-radius:18px;opacity:0">
+    <div class="lbl" style="color:#5f6368">RESULTADOS · DEMO</div>
+    <div style="font-size:17px;color:var(--cor);margin-top:6px">Tu negocio: no aparece</div>
+    <div style="height:8px;width:70%;background:#eee;border-radius:4px;margin-top:10px"></div>
+    <div style="height:8px;width:50%;background:#eee;border-radius:4px;margin-top:7px"></div>
+   </div>
+  </div>
+ </div>
+
+ <!-- S5 numero 1 + navegador -->
+ <div id="n1" class="abs anton" style="left:0;width:540px;text-align:center;top:330px;font-size:300px;line-height:1;background:linear-gradient(180deg,var(--mag),var(--nar));-webkit-background-clip:text;color:transparent;opacity:0;transform-origin:50% 100%">1</div>
+ <div id="nav" class="abs card" style="left:60px;width:420px;top:740px;height:52px;border-radius:14px;display:flex;align-items:center;padding:0 16px;gap:8px;opacity:0">
+  <span style="width:9px;height:9px;border-radius:50%;background:#ff5f57"></span><span style="width:9px;height:9px;border-radius:50%;background:#febc2e"></span><span style="width:9px;height:9px;border-radius:50%;background:#28c840"></span>
+  <span class="mono" style="margin-left:10px;font-size:17px;color:#202124">https://<b id="ntxt" style="color:var(--mag)"></b></span>
+ </div>
+
+ <!-- S6 web que se llena -->
+ <div id="web" class="abs" style="left:160px;top:300px;width:220px;height:360px;background:#fff;border-radius:50%;overflow:hidden;opacity:0;box-shadow:0 30px 70px rgba(234,3,106,.3)">
+  <div class="wp" style="height:40px;background:linear-gradient(90deg,var(--mag),var(--nar));display:flex;align-items:center;padding:0 12px"><span style="width:60px;height:8px;background:#fff;border-radius:4px"></span></div>
+  <div class="wp" style="margin:12px;height:110px;border-radius:12px;background:linear-gradient(135deg,#2b2b30,#121214);position:relative"><span style="position:absolute;left:12px;bottom:14px;width:110px;height:12px;background:#fff;border-radius:6px"></span><span style="position:absolute;left:12px;bottom:34px;width:70px;height:8px;background:var(--nar);border-radius:4px"></span></div>
+  <div class="wp" style="margin:0 12px;height:9px;width:80%;background:#e9e4de;border-radius:4px"></div>
+  <div class="wp" style="margin:8px 12px;height:9px;width:62%;background:#e9e4de;border-radius:4px"></div>
+  <div class="wp" style="margin:8px 12px;height:9px;width:70%;background:#e9e4de;border-radius:4px"></div>
+  <div class="wp wa" style="margin:16px 12px 0;padding:8px 12px;font-size:12px;justify-content:center"><img src="wa_white.svg">WhatsApp</div>
+  <div class="wp" style="position:absolute;left:0;right:0;bottom:0;height:36px;background:#f3efe9"></div>
+ </div>
+
+ <!-- S8 TODO + rejilla -->
+ <div id="grid" class="abs" style="left:30px;top:250px;width:480px;height:440px"></div>
+ <div id="todo" class="abs anton" style="left:0;width:540px;text-align:center;top:385px;font-size:150px;line-height:1;color:var(--mag);opacity:0">TODO</div>
+ <div id="chips" class="abs" style="left:0;top:0;width:540px;height:960px"></div>
+
+ <!-- S9 logo -->
+ <img id="logo" class="abs" src="logo_badge.png" style="left:120px;top:290px;width:300px;height:300px;opacity:0;border-radius:50%;box-shadow:0 30px 70px rgba(234,3,106,.25)">
+
+ <!-- S10 serif -->
+ <div id="ser" class="abs serif" style="left:0;width:540px;text-align:center;top:360px;font-size:72px;line-height:1.05;color:var(--car)">
+  <div><span class="sw">rápida,</span></div><div><span class="sw">clara</span></div><div><span class="sw">y</span> <span class="sw" style="color:var(--mag)">tuya.</span></div>
+ </div>
+
+ <!-- S11 curva -->
+ <div id="curv" class="abs card" style="left:70px;top:330px;width:400px;height:300px;opacity:0">
+  <div class="tag mono" style="position:absolute;left:16px;top:14px;background:#fde6ef;color:var(--mag)">ease-out</div>
+  <svg width="400" height="300" style="position:absolute;left:0;top:0"><path d="M40 270 L40 50 M40 270 L370 270" stroke="#ddd" stroke-width="2" fill="none"/>
+  <path id="cpath" d="M40 270 C 90 90, 180 70, 330 66" stroke="var(--car)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+ </div>
+ <svg class="abs" style="left:0;top:0;width:540px;height:960px;pointer-events:none" width="540" height="960"><path id="mpath" d="M110 600 C 160 420, 250 400, 400 396" fill="none" stroke="none"/></svg>
+ <div id="wab" class="abs wa" style="left:300px;top:640px;opacity:0;box-shadow:0 14px 30px rgba(37,211,102,.4)"><img src="wa_white.svg">Escríbeme</div>
+
+ <!-- S12 panel -->
+ <div id="pan" class="abs card" style="left:60px;top:270px;width:420px;height:400px;opacity:0;overflow:hidden">
+  <div style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;color:var(--car)">Tu panel</span><span class="tag mono" style="background:#FFF1E8;color:var(--nar)">DEMO</span></div>
+  <div style="margin:0 20px;height:150px;border-radius:14px;background:#efeae4;position:relative;overflow:hidden">
+   <div id="ph1" class="abs" style="inset:0;background:linear-gradient(135deg,#3a3a40,#16161a)"><svg viewBox="0 0 24 24" style="position:absolute;left:150px;top:45px;width:60px" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
+   <div id="ph2" class="abs" style="inset:0;background:linear-gradient(135deg,var(--mag),var(--nar));opacity:0"><svg viewBox="0 0 24 24" style="position:absolute;left:150px;top:45px;width:60px" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
+  </div>
+  <div style="margin:14px 20px 0;display:flex;justify-content:space-between;align-items:center;height:30px;position:relative;overflow:hidden">
+   <span style="font-size:18px;color:var(--car)">Corte + barba</span>
+   <span style="position:relative;width:150px;height:30px"><span id="pr1" class="abs" style="right:0;font-size:20px;color:var(--car)">S/ 20 <i class="mono" style="font-size:10px;color:#999;font-style:normal">ejemplo</i></span><span id="pr2" class="abs" style="right:0;font-size:20px;color:var(--mag);opacity:0">S/ 25 <i class="mono" style="font-size:10px;color:#999;font-style:normal">ejemplo</i></span></span>
+  </div>
+  <div id="gbtn" style="margin:16px 20px;height:42px;border-radius:12px;background:var(--car);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px">Guardar</div>
+  <div style="margin:0 20px;position:relative;height:44px">
+   <div class="lbl abs" style="left:0;top:2px">foto</div><div class="lbl abs" style="left:0;top:24px">precio</div>
+   <div id="tb1" class="abs" style="left:60px;top:4px;width:0;height:9px;border-radius:5px;background:var(--car)"></div>
+   <div id="tb2" class="abs" style="left:140px;top:26px;width:0;height:9px;border-radius:5px;background:var(--mag)"></div>
+   <div id="tph" class="abs" style="left:60px;top:-2px;width:1.5px;height:44px;background:var(--nar)"></div>
+  </div>
+ </div>
+
+ <!-- S13 celular y PC -->
+ <div id="dev" class="abs" style="left:0;top:0;width:540px;height:960px;opacity:0">
+  <div id="cel" class="abs" style="left:58px;top:440px;width:84px;height:160px;border:3px solid var(--car);border-radius:18px;background:#fff"><div class="scr abs" style="inset:8px;border-radius:10px;background:#eee"></div></div>
+  <div id="pc" class="abs" style="left:350px;top:450px;width:150px;height:105px;border:3px solid var(--car);border-radius:10px;background:#fff"><div class="scr abs" style="inset:7px;border-radius:5px;background:#eee"></div></div>
+  <div class="abs" style="left:410px;top:557px;width:30px;height:26px;background:var(--car);clip-path:polygon(30% 0,70% 0,85% 100%,15% 100%)"></div>
+ </div>
+
+ <!-- S14 barras -->
+ <div id="bars" class="abs" style="left:0;top:0;width:540px;height:960px">
+  <div class="bw abs" style="left:110px;top:640px;width:70px"><div class="b" style="position:absolute;bottom:0;width:70px;height:120px;border-radius:35px;background:var(--car)"></div><div class="lbl abs" style="top:12px;width:90px;left:-10px;text-align:center;color:var(--car)">RESERVA</div></div>
+  <div class="bw abs" style="left:235px;top:640px;width:70px"><div class="b" style="position:absolute;bottom:0;width:70px;height:200px;border-radius:35px;background:var(--car)"></div><div class="lbl abs" style="top:12px;width:90px;left:-10px;text-align:center;color:var(--car)">INICIO</div></div>
+  <div class="bw abs" style="left:360px;top:640px;width:70px"><div class="b" style="position:absolute;bottom:0;width:70px;height:290px;border-radius:35px;background:linear-gradient(180deg,var(--mag),var(--nar))"></div><div class="lbl abs" style="top:12px;width:90px;left:-10px;text-align:center;color:var(--mag)">ENTREGA</div></div>
+ </div>
+
+ <!-- S15 visor -->
+ <div id="vis" class="abs" style="left:0;top:0;width:540px;height:960px;opacity:0">
+  <div id="vprev" class="abs card" style="left:150px;top:360px;width:240px;height:300px;overflow:hidden">
+   <div style="height:34px;background:linear-gradient(90deg,var(--mag),var(--nar))"></div>
+   <div style="margin:12px;height:100px;border-radius:10px;background:linear-gradient(135deg,#2b2b30,#121214)"></div>
+   <div style="margin:0 12px;height:8px;width:70%;background:#e9e4de;border-radius:4px"></div>
+   <div style="margin:8px 12px;height:8px;width:50%;background:#e9e4de;border-radius:4px"></div>
+   <div class="wa" style="margin:14px 12px;padding:7px;font-size:12px;justify-content:center"><img src="wa_white.svg">WhatsApp</div>
+   <div class="tag mono" style="position:absolute;right:8px;top:8px;background:#fff;color:var(--mag)">VISTA PREVIA · DEMO</div>
+  </div>
+  <div class="vc abs" style="left:100px;top:300px;width:40px;height:40px;border-left:3px solid var(--car);border-top:3px solid var(--car)"></div>
+  <div class="vc abs" style="left:400px;top:300px;width:40px;height:40px;border-right:3px solid var(--car);border-top:3px solid var(--car)"></div>
+  <div class="vc abs" style="left:100px;top:680px;width:40px;height:40px;border-left:3px solid var(--car);border-bottom:3px solid var(--car)"></div>
+  <div class="vc abs" style="left:400px;top:680px;width:40px;height:40px;border-right:3px solid var(--car);border-bottom:3px solid var(--car)"></div>
+  <div class="abs mono" style="left:110px;top:270px;font-size:12px;color:var(--car)"><span id="rec" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cor);margin-right:5px"></span>REC</div>
+  <div id="tc" class="abs mono" style="left:340px;top:270px;font-size:12px;color:var(--car)">00:00:00:00</div>
+  <div class="abs mono" style="left:0;width:540px;text-align:center;top:730px;font-size:10px;color:#999">ISO 100 · 35mm · f/1.8</div>
+ </div>
+
+ <!-- S16 etiquetas -->
+ <div id="ptag" class="abs tag mono" style="left:0;width:540px;text-align:center;top:600px;background:none;opacity:0"><span id="ptxt" style="background:var(--car);color:#fff;padding:4px 12px;border-radius:20px">pesado</span></div>
+
+ <!-- S18 toggle -->
+ <div id="tog" class="abs card" style="left:60px;top:440px;width:420px;height:80px;border-radius:20px;display:flex;align-items:center;padding:0 20px;gap:12px;opacity:0">
+  <img src="logo_badge.png" style="width:36px;height:36px;border-radius:50%">
+  <div style="flex:1"><div style="font-size:17px;color:var(--car)">Vista previa</div><div class="lbl" style="color:var(--mag)">GRATIS · ANTES DE PAGAR</div></div>
+  <div id="ttrack" style="width:62px;height:34px;border-radius:20px;background:#d9d4cd;position:relative"><div id="tknob" style="position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)"></div></div>
+ </div>
+
+ <!-- S19 vidrio -->
+ <div id="glass" class="abs" style="left:60px;top:330px;width:420px;height:300px;border-radius:26px;opacity:0;overflow:hidden;border:1px solid rgba(255,255,255,.6);background:radial-gradient(circle at 60% 45%,rgba(234,3,106,.55),rgba(110,40,170,.45) 45%,rgba(35,35,34,.85) 90%);box-shadow:0 30px 70px rgba(80,20,120,.35);transform:perspective(900px) rotateY(-8deg) rotateX(4deg)">
+  <div id="mueve" class="abs serif" style="left:0;width:420px;text-align:center;top:95px;font-size:96px;color:#FF7A3D;text-shadow:0 0 18px rgba(253,98,2,.9),0 0 40px rgba(234,3,106,.7);opacity:0">se mueve.</div>
+  <div id="gprog" class="abs" style="left:24px;bottom:22px;height:3px;width:0;background:var(--nar);border-radius:2px"></div>
+ </div>
+
+ <!-- S20 CTA -->
+ <div id="cta" class="abs" style="left:0;top:0;width:540px;height:960px;opacity:0">
+  <div id="cmt" class="abs" style="left:0;width:540px;text-align:center;top:330px;font-size:24px;color:#8a8580">Comenta</div>
+  <div id="cbox" class="abs card" style="left:95px;top:440px;width:350px;height:54px;border-radius:30px;display:flex;align-items:center;padding:0 10px 0 12px;gap:10px">
+   <img src="logo_badge.png" style="width:32px;height:32px;border-radius:50%">
+   <span id="ctxt" style="flex:1;font-size:19px;color:var(--mag)"></span>
+   <span id="cpub" style="font-size:14px;color:var(--nar)">Publicar</span>
+  </div>
+  <div id="big" class="abs anton" style="left:0;width:540px;text-align:center;top:380px;font-size:140px;line-height:1;color:var(--mag);opacity:0">VISTA</div>
+  <div id="grat" class="abs" style="left:190px;width:160px;top:560px;height:48px;border-radius:30px;background:var(--nar);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 12px 30px rgba(253,98,2,.45)">GRATIS</div>
+  <div id="logoc" class="abs" style="left:0;width:540px;top:660px;display:flex;justify-content:center;opacity:0"><img src="logo_badge.png" style="width:90px;height:90px;border-radius:50%"></div>
+ </div>
+
+ <canvas id="fx" class="abs" width="1080" height="1920"></canvas>
+ <div id="ball" class="abs"><div class="st"><div class="sq"><div class="core"></div><div class="shine"></div></div></div></div>
+ <div id="kar" class="abs kar" style="top:180px"></div>
+ <div id="lab"></div>
+ <div id="marca" class="abs mono">MUESTRA MG21 · NO SE PUBLICA</div>
+</div>
+
+<script src="gsap.min.js"></script>
+<script src="MotionPathPlugin.min.js"></script>
+<script src="sync.js"></script>
+<script>
+gsap.registerPlugin(MotionPathPlugin);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const tl=gsap.timeline({paused:true});
+const B={x:270,y:150,s:0,sx:1,sy:1,o:0,trail:0};   // bolita
+const BURST=[];                                    // [tiempo,x,y]
+const SY=window.SYNC||null;
+function n2o(t){ if(!SY) return t; const o=SY.old,n=SY.neu;
+  if(t<=n[0]) return o[0]; for(let i=0;i<n.length-1;i++){ if(t<=n[i+1]){const f=(t-n[i])/(n[i+1]-n[i]); return o[i]+f*(o[i+1]-o[i]);} }
+  return o[o.length-1]; }
+const DUR=SY?SY.neu[SY.neu.length-1]:47.8; let KI=0;
+
+// ---------- karaoke ----------
+const karEl=$('#kar');
+function kar(text,t0,t1,opt={}){
+  const theme=opt.theme||'dark', y=opt.y||180, size=opt.size||27;
+  const line=document.createElement('div');
+  line.className='abs kar'; line.style.top=y+'px'; line.style.fontSize=size+'px';
+  const words=text.split(' ');
+  const fin=theme==='dark'?'#ffffff':'#232322';
+  const spans=words.map(w=>{const s=document.createElement('span');s.textContent=w;
+    const caps=w.replace(/[^A-ZÁÉÍÓÚÑ]/g,'').length>=2 && w===w.toUpperCase();
+    s.dataset.caps=caps?1:0; line.appendChild(s); return s;});
+  document.getElementById('st').insertBefore(line,document.getElementById('marca'));
+  tl.set(spans,{opacity:0,filter:'blur(8px)',y:8},0);
+  const span=(t1-t0)*0.7, step=span/words.length; const TT=(SY&&SY.kar&&SY.kar[KI])?SY.kar[KI]:null; KI++;
+  spans.forEach((s,i)=>{
+    const t=TT&&TT[i]!=null?n2o(TT[i]-0.06):t0+0.05+i*step, caps=s.dataset.caps==='1';
+    tl.fromTo(s,{opacity:0,filter:'blur(8px)',y:8,color:'#EA036A'},{opacity:1,filter:'blur(0px)',y:0,duration:0.22,ease:'power2.out'},t);
+    tl.to(s,{color:caps?(theme==='dark'?'#FD6202':'#EA036A'):fin,duration:0.35},t+0.3);
+  });
+  tl.to(spans,{opacity:0,filter:'blur(6px)',duration:0.2},t1-0.2);
+}
+
+// ---------- fondos ----------
+tl.set('#bgL',{opacity:0},0);
+tl.to('#bgD .g1',{x:60,y:-40,duration:15,ease:'sine.inOut'},0);
+tl.to('#bgL .g1',{x:-80,y:-60,duration:30,ease:'sine.inOut'},15);
+const C=(t)=>t; // marcador
+
+// ===== S1 0–2.5 · squash & stretch + anticipación =====
+kar('¿Tu NEGOCIO sigue INVISIBLE? Mira esto.',0,2.5);
+tl.set(B,{x:270,y:150,o:1,s:1},0);
+tl.fromTo('#floor',{opacity:0},{opacity:1,duration:0.3,immediateRender:false},0.05);
+tl.to(B,{y:128,sx:1.12,sy:0.85,duration:0.22,ease:'power2.out'},0);           // anticipación (se encoge y sube)
+tl.to(B,{y:560,sx:1,sy:1,duration:0.5,ease:'power2.in'},0.22);                 // cae (se estira solo por velocidad)
+tl.to(B,{sx:1.45,sy:0.6,duration:0.07,ease:'power1.out'},0.72);               // squash
+tl.fromTo('#rip',{scale:0.4,opacity:0.9},{scale:2.2,opacity:0,duration:0.6,ease:'power2.out',immediateRender:false},0.72);
+tl.to(B,{sx:1,sy:1,duration:0.12},0.79);
+tl.to(B,{y:400,duration:0.33,ease:'power2.out'},0.79);
+tl.to(B,{y:560,duration:0.3,ease:'power2.in'},1.12);
+tl.to(B,{sx:1.25,sy:0.78,duration:0.06},1.42);
+tl.fromTo('#rip',{scale:0.4,opacity:0.6},{scale:1.6,opacity:0,duration:0.5,immediateRender:false},1.42);
+tl.to(B,{sx:1,sy:1,duration:0.1},1.48);
+tl.to(B,{y:520,duration:0.18,ease:'power2.out'},1.48);
+tl.to(B,{y:560,duration:0.18,ease:'power2.in'},1.66);
+tl.to(B,{sx:1.08,sy:0.93,duration:0.05,yoyo:true,repeat:1},1.84);              // settle
+tl.to(B,{y:520,duration:0.3,ease:'power2.out'},2.1);
+BURST.push([2.42,270,520]); tl.set(B,{o:0},2.42);                              // se desintegra (polvo)
+tl.to('#floor',{opacity:0,duration:0.2},2.3);
+
+// ===== S2 2.5–5.5 · rotación robótica + motion blur =====
+kar('Solo en Instagram, dependes del ALGORITMO.',2.5,5.5);
+tl.fromTo('#sq',{opacity:0,scale:0.2,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.3,ease:'power2.out'},2.5);
+tl.to('#sqtag',{opacity:1,duration:0.2},2.9);
+for(let i=0;i<5;i++){const t=2.95+i*0.48;
+  tl.to('#sq',{rotation:'+=90',duration:0.12,ease:'none'},t);
+  tl.fromTo('#sq',{filter:'blur(0px)'},{filter:'blur(5px)',duration:0.06,yoyo:true,repeat:1,ease:'none'},t);
+}
+tl.to(['#sq','#sqtag'],{opacity:0,scale:0.6,filter:'blur(10px)',duration:0.25},5.3);
+
+// ===== S3 5.5–8.5 · interfaz 2.5D + typewriter =====
+kar('Te buscan en GOOGLE… y no apareces.',5.5,8.5,{y:200});
+tl.fromTo('#gwrap',{opacity:0,y:40,filter:'blur(12px)'},{opacity:1,y:0,filter:'blur(0px)',duration:0.4,ease:'power3.out'},5.5);
+tl.to('#gbar',{rotationX:6,rotationY:-4,duration:2.6,ease:'sine.inOut'},5.6);
+const gq='barbería en Huánuco';
+for(let i=0;i<=gq.length;i++) tl.set('#gtxt',{textContent:gq.slice(0,i)},5.9+i*0.055);
+tl.to('#gcur',{opacity:0,duration:0.01,repeat:9,yoyo:true,repeatDelay:0.25},5.9);
+tl.fromTo('#gres',{opacity:0,y:-10},{opacity:1,y:0,duration:0.3},7.1);
+tl.to('#gres',{x:8,duration:0.05,repeat:5,yoyo:true},7.45);
+
+// ===== S4 8.5–9.1 · morph barra → bolita =====
+tl.to('#gres',{opacity:0,duration:0.15},8.5);
+tl.to('#gbar',{scaleX:0.12,scaleY:0.7,duration:0.3,ease:'power3.in'},8.5);
+tl.to('#gwrap',{opacity:0,filter:'blur(6px)',duration:0.2},8.7);
+tl.set(B,{x:270,y:451,s:0.4,sx:1,sy:1},8.7); tl.to(B,{o:1,s:1,duration:0.3,ease:'back.out(3)'},8.72);
+
+// ===== S5 9.1–11.6 · scale punch + settle =====
+kar('UNO: tu DOMINIO.',9.1,11.6,{y:200});
+tl.fromTo('#n1',{opacity:0,y:30},{opacity:1,y:0,duration:0.25},9.1);
+tl.to(B,{motionPath:{path:[{x:270,y:451},{x:330,y:250},{x:275,y:318}],curviness:1.4},duration:0.5,ease:'power1.inOut'},9.15); // arco
+tl.to(B,{sx:1.4,sy:0.65,duration:0.06,yoyo:true,repeat:1},9.65);
+tl.fromTo('#n1',{scaleY:1,scaleX:1},{scaleY:0.86,scaleX:1.1,duration:0.08,yoyo:true,repeat:1},9.65);   // golpe
+tl.to('#n1',{scale:1.12,duration:0.12,ease:'power2.out'},9.82);
+tl.to('#n1',{scale:1,duration:0.6,ease:'elastic.out(1,0.35)'},9.94);           // settle
+tl.to(B,{y:300,duration:0.18,ease:'power2.out',yoyo:true,repeat:1},9.8);
+tl.fromTo('#nav',{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:'back.out(2)'},9.9);
+const nq='tunegocio.pe';
+for(let i=0;i<=nq.length;i++) tl.set('#ntxt',{textContent:nq.slice(0,i)},10.1+i*0.07);
+tl.to(['#n1','#nav'],{opacity:0,x:-80,filter:'blur(8px)',duration:0.3,ease:'power2.in'},11.3);
+
+// ===== S6 11.6–14.6 · morph + revelado progresivo =====
+kar('DOS: tu WEB, hecha a tu medida.',11.6,14.6,{y:170});
+tl.to(B,{x:270,y:480,duration:0.25,ease:'power2.in'},11.6);
+BURST.push([11.85,270,480]); tl.set(B,{o:0},11.85);
+tl.set('#web',{opacity:1,width:44,height:44,left:248,top:458,borderRadius:'50%'},11.85);
+tl.to('#web',{width:130,height:130,left:205,top:415,borderRadius:'26px',duration:0.2,ease:'power2.inOut'},11.86); // bola → cuadrado
+tl.to('#web',{width:220,height:360,left:160,top:300,borderRadius:'20px',duration:0.35,ease:'back.out(1.6)'},12.06); // cuadrado → web
+tl.set('.wp',{opacity:0,y:12},0);
+tl.to('.wp',{opacity:1,y:0,duration:0.3,stagger:0.17,ease:'power2.out'},12.4);
+tl.to('#web',{y:-8,rotation:-1.5,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:1},12.5);  // flota
+
+// ===== S7 14.6–15.2 · push-in + rack focus, negro → blanco =====
+tl.to('#web',{scale:4.2,filter:'blur(22px)',opacity:0,duration:0.6,ease:'power2.in'},14.6);
+tl.to('#bgL',{opacity:1,duration:0.45},14.75);
+tl.to('#marca',{color:'rgba(35,35,34,.45)',duration:0.3},14.9);
+
+// ===== S8 15.2–17.7 · stagger radial + spring =====
+kar('TRES: TODO en un solo lugar.',15.2,17.7,{theme:'light',y:170});
+const grid=$('#grid'); const glyph=['○','◇','—','●','□','◜'];
+for(let r=0;r<9;r++)for(let c=0;c<8;c++){const d=document.createElement('div');
+  d.className='abs gi mono'; d.style.cssText=`left:${c*60}px;top:${r*50}px;width:30px;height:30px;border-radius:9px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;font-size:13px;color:${(r*8+c)%7===0?'#EA036A':'#232322'}`;
+  d.textContent=glyph[(r*3+c)%6]; grid.appendChild(d);}
+tl.set('.gi',{scale:0,opacity:0},0);
+tl.to('.gi',{scale:1,opacity:1,duration:0.35,ease:'back.out(2.5)',stagger:{each:0.012,from:'center',grid:[9,8]}},15.55);
+tl.fromTo('#todo',{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.5,ease:'back.out(2.8)'},15.6);
+const items=[['WhatsApp',90,300],['Libro de reclamaciones',300,280],['Panel',70,580],['SEO básico',330,600],['Chatbot',190,680]];
+items.forEach(([t,x,y],i)=>{const d=document.createElement('div');d.className='abs chip';
+  d.style.cssText=`left:${x}px;top:${y}px;padding:8px 14px;border-radius:30px;background:#232322;color:#fff;font-size:14px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.2)`;
+  d.innerHTML=`<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${i%2?'#FD6202':'#EA036A'};margin-right:7px"></span>${t}`;
+  $('#chips').appendChild(d);});
+tl.set('.chip',{opacity:0,scale:0.4},0);
+tl.to('.chip',{opacity:1,scale:1,duration:0.4,ease:'back.out(2.5)',stagger:0.12},16.2);
+tl.to(['.gi','.chip','#todo'],{opacity:0,scale:0.5,filter:'blur(6px)',duration:0.3,stagger:{each:0.003,from:'edges'}},17.45);
+
+// ===== S9 17.7–19.7 · animación de logo =====
+kar('Eso hace IMPULSO DIGITAL.',17.7,19.7,{theme:'light',y:170});
+tl.fromTo('#logo',{opacity:0,rotation:-200,scale:0.2,clipPath:'circle(0% at 50% 50%)'},{opacity:1,rotation:0,scale:1,clipPath:'circle(75% at 50% 50%)',duration:0.8,ease:'back.out(1.4)'},17.8);
+tl.to('#logo',{scale:1.05,duration:0.6,ease:'sine.inOut',yoyo:true,repeat:1},18.65);
+tl.to('#logo',{opacity:0,scale:0.7,filter:'blur(12px)',duration:0.3},19.45);
+
+// ===== S10 19.7–22.2 · serif emocional + blur out =====
+tl.set('.sw',{opacity:0,filter:'blur(10px)',y:12},0);
+$$('.sw').forEach((e,i)=>tl.to(e,{opacity:1,filter:'blur(0px)',y:0,duration:0.4,ease:'power2.out'},(SY&&SY.ser)?n2o(SY.ser[i]-0.06):19.8+i*0.42));
+tl.to('#ser',{opacity:0,filter:'blur(14px)',scale:1.06,duration:0.35},21.85);
+
+// ===== S11 22.2–24.2 · curva de easing → WhatsApp =====
+kar('Un toque… y te escribe por WHATSAPP.',22.2,24.2,{theme:'light',y:200});
+tl.fromTo('#curv',{opacity:0,y:30,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:0.3},22.2);
+const cp=$('#cpath'), L=cp.getTotalLength(); cp.style.strokeDasharray=L;
+tl.fromTo(cp,{strokeDashoffset:L},{strokeDashoffset:0,duration:0.5,ease:'power2.out'},22.3);
+tl.set(B,{x:110,y:600,s:0.55,sx:1,sy:1},22.7); tl.to(B,{o:1,duration:0.1},22.7);
+tl.to(B,{motionPath:{path:'#mpath'},duration:0.8,ease:'power3.out'},22.8);
+tl.to(B,{s:0.9,duration:0.15,yoyo:true,repeat:1},23.6);
+tl.fromTo('#wab',{opacity:0,scale:0.3,y:-30},{opacity:1,scale:1,y:0,duration:0.45,ease:'back.out(3)'},23.62);
+tl.to(['#curv','#wab'],{opacity:0,y:-20,filter:'blur(8px)',duration:0.25},24.0);
+tl.to(B,{o:0,duration:0.15},24.0);
+
+// ===== S12 24.2–26.7 · keyframes superpuestos =====
+kar('Cambias fotos y precios TÚ MISMO.',24.2,26.7,{theme:'light',y:170});
+tl.fromTo('#pan',{opacity:0,scale:0.92},{opacity:1,scale:1,duration:0.3,ease:'power2.out'},24.2);
+tl.fromTo('#ph2',{opacity:0,x:120},{opacity:1,x:0,duration:0.7,ease:'power3.out'},24.6);        // foto
+tl.fromTo('#pr1',{y:0},{y:-30,opacity:0,duration:0.45,ease:'power2.in'},24.95);                 // precio (empieza a mitad de la foto)
+tl.fromTo('#pr2',{y:30,opacity:0},{y:0,opacity:1,duration:0.45,ease:'power2.out'},25.15);
+tl.to('#tb1',{width:160,duration:0.7,ease:'none'},24.6);
+tl.to('#tb2',{width:130,duration:0.65,ease:'none'},24.95);
+tl.fromTo('#tph',{x:0},{x:300,duration:1.1,ease:'none'},24.6);
+tl.to('#gbtn',{scale:0.95,duration:0.08,yoyo:true,repeat:1},25.75);
+tl.set('#gbtn',{textContent:'Guardado ✓',backgroundColor:'#25D366'},25.85);
+tl.to('#pan',{opacity:0,x:-60,filter:'blur(8px)',duration:0.3},26.45);
+
+// ===== S13 26.7–28.7 · motion blur real (celular ↔ PC) =====
+kar('Se ve bien en CELULAR… y en PC.',26.7,28.7,{theme:'light',y:200});
+tl.to('#dev',{opacity:1,duration:0.2},26.7);
+tl.set(B,{x:100,y:520,s:1,o:0},26.7); tl.to(B,{o:1,duration:0.15},26.75);
+const pts=[[425,502],[100,520],[425,502],[100,520]];
+pts.forEach(([x,y],i)=>{const t=26.95+i*0.42;
+  tl.to(B,{x,y,duration:0.38,ease:'power3.inOut'},t);
+  tl.fromTo(i%2?'#cel .scr':'#pc .scr',{backgroundColor:'#EA036A'},{backgroundColor:'#eeeeee',duration:0.35},t+0.38);});
+tl.to(['#dev'],{opacity:0,duration:0.2},28.5); tl.to(B,{o:0,duration:0.15},28.5);
+
+// ===== S14 28.7–31.2 · escalonado + whip (rehook) =====
+kar('Pero lo MEJOR viene ahora.',28.7,31.2,{theme:'light',y:200});
+tl.set('.b',{scaleY:0,transformOrigin:'50% 100%'},0); tl.set('.bw .lbl',{opacity:0},0);
+tl.to('.b',{scaleY:1,duration:0.5,ease:'back.out(1.8)',stagger:0.2},28.9);
+tl.to('.bw .lbl',{opacity:1,duration:0.2,stagger:0.2},29.2);
+tl.to('#bars',{x:620,filter:'blur(14px)',duration:0.3,ease:'power3.in'},30.85);
+
+// ===== S15 31.2–33.2 · visor de cámara =====
+kar('La ves ANTES de pagar.',31.2,33.2,{theme:'light',y:180});
+tl.to('#vis',{opacity:1,duration:0.15},31.2);
+tl.fromTo('.vc',{scale:2.2,opacity:0},{scale:1,opacity:1,duration:0.45,ease:'power3.out',stagger:0.04},31.25);
+tl.fromTo('#vprev',{scale:0.9},{scale:1.08,duration:1.8,ease:'none',immediateRender:false},31.3);
+tl.to('#rec',{opacity:0,duration:0.01,repeat:5,yoyo:true,repeatDelay:0.3},31.3);
+for(let i=0;i<=19;i++) tl.set('#tc',{textContent:'00:00:0'+Math.floor(i/10)+':'+String((i*3)%30).padStart(2,'0')},31.2+i*0.1);
+
+// ===== S16 33.2–37.2 · timing = emoción =====
+tl.to('#vis',{opacity:0,duration:0.2},33.1);
+tl.set('#floor',{top:582,opacity:0},0); tl.to('#floor',{opacity:1,duration:0.2},33.2);
+tl.set('#floor',{background:'linear-gradient(90deg,transparent,rgba(35,35,34,.5),transparent)'},33.2);
+tl.to('#ptag',{opacity:1,duration:0.2},33.25);
+// pesado
+kar('Pagar a ciegas PESA.',33.2,34.6,{theme:'light',y:200});
+tl.set('#ptxt',{textContent:'pesado'},33.2);
+tl.set(B,{x:270,y:300,s:1,sx:1,sy:1},33.2); tl.to(B,{o:1,duration:0.1},33.2);
+tl.to(B,{y:560,duration:0.75,ease:'power4.in'},33.3);
+tl.to(B,{sx:1.6,sy:0.5,duration:0.1},34.05);
+tl.set('#rip',{borderColor:'#232322'},34.05);
+tl.fromTo('#rip',{scale:0.4,opacity:0.9},{scale:3,opacity:0,duration:0.7,immediateRender:false},34.05);
+tl.to(B,{sx:1,sy:1,y:548,duration:0.2,ease:'power2.out'},34.15);
+tl.to(B,{y:560,duration:0.15,ease:'power2.in'},34.35);
+// ágil
+kar('Verla primero es RÁPIDO.',34.6,35.9,{theme:'light',y:200});
+tl.set('#ptxt',{textContent:'ágil'},34.6);
+for(let i=0;i<4;i++){const t=34.62+i*0.3;
+  tl.to(B,{y:470,duration:0.14,ease:'power2.out'},t);
+  tl.to(B,{y:560,duration:0.14,ease:'power2.in'},t+0.14);
+  tl.to(B,{sx:1.25,sy:0.8,duration:0.03,yoyo:true,repeat:1},t+0.28);}
+// calma
+kar('y te deja TRANQUILO.',35.9,37.2,{theme:'light',y:200});
+tl.set('#ptxt',{textContent:'calma'},35.9);
+tl.to(B,{y:470,duration:0.6,ease:'sine.inOut'},35.9);
+tl.to(B,{y:500,duration:0.6,ease:'sine.inOut'},36.5);
+tl.to(['#ptag','#floor'],{opacity:0,duration:0.2},37.0); tl.to(B,{o:0,duration:0.2},37.0);
+
+// ===== S17 37.2–37.8 · rack focus inverso =====
+tl.set('#vis',{opacity:1},37.2); tl.set('.vc,#tc,#rec',{opacity:0},37.2); tl.set('#vis .mono',{opacity:0},37.2);
+tl.fromTo('#vprev',{scale:3.4,filter:'blur(24px)',opacity:0.6},{scale:1,filter:'blur(0px)',opacity:1,duration:0.55,ease:'power3.out',immediateRender:false},37.2);
+
+// ===== S18 37.8–39.8 · morph a interfaz + microinteracción =====
+kar('Y es GRATIS.',37.8,39.8,{theme:'light',y:200});
+tl.to('#vprev',{scaleY:0.27,scaleX:1.75,opacity:0,duration:0.3,ease:'power3.inOut'},37.8);
+tl.fromTo('#tog',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.35,ease:'back.out(2)'},37.95);
+tl.to('#tknob',{x:28,duration:0.45,ease:'elastic.out(1,0.45)'},38.6);
+tl.to('#ttrack',{backgroundColor:'#EA036A',duration:0.2},38.6);
+tl.to('#tog',{scale:1.04,duration:0.12,yoyo:true,repeat:1},38.62);
+tl.to('#tog',{opacity:0,y:-30,filter:'blur(8px)',duration:0.25},39.55);
+
+// ===== S19 39.8–42.8 · arco + estela + glow + vidrio =====
+kar('Tu negocio, por fin, SE MUEVE.',39.8,42.8,{theme:'light',y:180});
+tl.fromTo('#glass',{opacity:0,scale:0.85,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.4,ease:'power2.out'},39.85);
+tl.set(B,{x:40,y:760,s:1,trail:1},40.25); tl.to(B,{o:1,duration:0.1},40.25);
+tl.to(B,{motionPath:{path:[{x:40,y:760},{x:160,y:420},{x:330,y:440},{x:300,y:470}],curviness:1.3},duration:1.0,ease:'power2.inOut'},40.3);
+tl.to(B,{s:0,o:0,duration:0.2},41.3); tl.set(B,{trail:0},41.6);
+tl.fromTo('#mueve',{opacity:0,filter:'blur(16px)',scale:1.15},{opacity:1,filter:'blur(0px)',scale:1,duration:0.6,ease:'power2.out'},41.35);
+tl.to('#gprog',{width:372,duration:1.3,ease:'power1.inOut'},41.3);
+tl.to('#glass',{opacity:0,scale:0.9,filter:'blur(10px)',duration:0.3},42.5);
+
+// ===== S20 42.8–46.3 · typewriter + escala desde la interfaz + pop =====
+
+tl.to('#cta',{opacity:1,duration:0.2},42.85);
+tl.fromTo('#cbox',{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:'back.out(2)'},42.9);
+['V','VI','VIS','VIST','VISTA'].forEach((w,i)=>tl.set('#ctxt',{textContent:w},43.2+i*0.14));
+tl.to('#cpub',{scale:1.25,color:'#EA036A',duration:0.1,yoyo:true,repeat:1},43.95);
+tl.set('#ctxt',{textContent:''},44.1);
+tl.fromTo('#big',{opacity:0,scale:0.18,y:75,filter:'blur(10px)',color:'#EA036A'},{opacity:1,scale:1,y:0,filter:'blur(0px)',duration:0.55,ease:'back.out(1.6)'},44.1);
+tl.to('#cbox',{opacity:0,y:30,duration:0.25},44.15);
+tl.to('#big',{color:'#FD6202',duration:0.3},44.7); tl.to('#big',{color:'#232322',duration:0.4},45.0);
+tl.fromTo('#grat',{opacity:0,scale:0.2},{opacity:1,scale:1,duration:0.45,ease:'back.out(3)'},45.1);
+tl.fromTo('#logoc',{opacity:0,y:20},{opacity:1,y:0,duration:0.35},45.45);
+tl.to('#cta',{opacity:0,filter:'blur(8px)',duration:0.3},46.05);
+
+// ===== S21 46.3–47.8 · float + loop =====
+tl.set(B,{x:270,y:300,s:1,sx:1,sy:1},46.3); tl.to(B,{o:1,duration:0.2},46.3);
+tl.to(B,{y:285,duration:0.35,ease:'sine.inOut',yoyo:true,repeat:1},46.4);
+tl.to('#bgL',{opacity:0,duration:0.7,ease:'power1.inOut'},46.9);
+tl.to('#bgD .g1',{x:0,y:0,duration:0.85,ease:'power1.inOut'},46.9);
+tl.to('#marca',{color:'rgba(255,255,255,.55)',duration:0.3},47.2);
+tl.to(B,{y:150,duration:0.65,ease:'power2.inOut'},47.15);      // vuelve al inicio del hook
+
+tl.to({},{duration:0.01},47.8);
+tl.progress(1,true).progress(0,false);   // fuerza el estado inicial en el cuadro 0
+
+// ---------- polvo tipo Thanos + estela ----------
+const cv=$('#fx'), cx=cv.getContext('2d'); cx.scale(2,2);
+let P=[], hist=[], prev=null, seed=7;
+const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+function spawn(x,y,n,spd){for(let i=0;i<n;i++){const a=rnd()*Math.PI*2,r=20*rnd();
+  P.push({x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,vx:(rnd()-0.2)*spd+18,vy:(rnd()-0.65)*spd-10,l:0,L:0.7+rnd()*0.9,s:0.6+rnd()*1.9,c:rnd()<0.75?'234,3,106':'253,98,2'});}}
+let lastT=-1;
+window.renderFrame=function(t){
+  tl.seek(n2o(t),false);
+  const dt=lastT<0?1/30:Math.max(0,t-lastT); lastT=t;
+  const el=$('#ball');
+  let vx=0,vy=0; if(prev&&dt>0){vx=(B.x-prev.x)/dt;vy=(B.y-prev.y)/dt;}
+  const sp=Math.hypot(vx,vy); prev={x:B.x,y:B.y};
+  const ang=Math.atan2(vy,vx)*180/Math.PI, k=Math.min(sp/2200,0.55);
+  el.style.opacity=B.o; el.style.transform=`translate(${B.x}px,${B.y}px) scale(${B.s})`;
+  el.querySelector('.st').style.transform=sp>60?`rotate(${ang}deg) scale(${1+k},${1-k*0.45}) rotate(${-ang}deg)`:'none';
+  el.querySelector('.st').style.filter=sp>900?`blur(${Math.min((sp-900)/500,2.2)}px)`:'none';
+  el.querySelector('.sq').style.transform=`scale(${B.sx},${B.sy})`;el.querySelector('.sq').style.transformOrigin='50% 100%';
+  // partículas
+  if(B.o>0.3&&B.s>0.3) spawn(B.x,B.y,Math.floor(0.4+sp/260+(rnd()<0.35?1:0)),40+sp*0.06);
+  BURST.forEach(b=>{if(b[0]>t-dt&&b[0]<=t) spawn(b[1],b[2],160,140);});
+  hist.push({x:B.x,y:B.y,on:B.trail&&B.o>0.2}); if(hist.length>14) hist.shift();
+  cx.clearRect(0,0,540,960);
+  cx.globalCompositeOperation='lighter';
+  hist.forEach((h,i)=>{if(!h.on)return;const a=(i/hist.length)*0.35;cx.beginPath();cx.arc(h.x,h.y,20*(0.6+i/hist.length*0.4),0,7);cx.fillStyle=`rgba(234,3,106,${a})`;cx.fill();});
+  P=P.filter(p=>(p.l+=dt)<p.L);
+  P.forEach(p=>{p.vx+=12*dt;p.vy-=6*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const a=1-p.l/p.L;
+    cx.beginPath();cx.arc(p.x,p.y,p.s*(0.5+a*0.5),0,7);cx.fillStyle=`rgba(${p.c},${a})`;cx.shadowColor=`rgba(${p.c},1)`;cx.shadowBlur=6;cx.fill();});
+  cx.shadowBlur=0;cx.globalCompositeOperation='source-over';
+};
+window.DUR=DUR;
+document.fonts.ready.then(()=>{window.READY=true;});
+</script><script>
+(function(){const LAB=[[0.0, 1.6, "MG21 · MOTION CON LA BOLITA · MUESTRA"], [1.6, 4.2, "MG21 · 1/8 · LA BOLITA: ESTIRA Y APLASTA"], [4.2, 6.800000000000001, "MG21 · 2/8 · LETRAS: INTERFAZ 2.5D Y MÁQUINA DE ESCRIBIR"], [6.800000000000001, 9.4, "MG21 · 3/8 · MORPH: BARRA → BOLITA + GOLPE DE ESCALA"], [9.4, 12.0, "MG21 · 4/8 · PANTALLAS: LA WEB SE ARMA POR PIEZAS"], [12.0, 14.6, "MG21 · 5/8 · PROFUNDIDAD: CÁMARA ENTRA + ABANICO"], [14.6, 17.200000000000003, "MG21 · 6/8 · LOGO: LA BOLITA SE VUELVE LOGO"], [17.200000000000003, 19.8, "MG21 · 7/8 · CURVA DE MOVIMIENTO → WHATSAPP"], [19.8, 22.7, "MG21 · 8/8 · CIERRE: CTA + VUELVE AL INICIO (LOOP)"]];const el=document.getElementById('lab');const rf=window.renderFrame;
+window.renderFrame=function(t){rf(t);let on=null;for(const l of LAB){if(t>=l[0]&&t<l[1]){on=l;break;}}
+ if(!on){el.style.opacity=0;return;} el.textContent=on[2];
+ const a=Math.min(1,(t-on[0])/0.2),b=Math.min(1,(on[1]-t)/0.17); el.style.opacity=Math.max(0,Math.min(a,b)).toFixed(3);};})();
+</script></body></html>

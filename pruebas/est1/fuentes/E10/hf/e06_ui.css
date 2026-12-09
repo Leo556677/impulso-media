@@ -1,0 +1,57 @@
+/* E06 · piezas de interfaz reutilizables (extraídas de NAV01 v4, 19/11/2026). Tamaños fijos: no se cambian por video. */
+#cam { z-index: 2; } #nieve { z-index: 1; }
+.ph { position: absolute; width: 600px; height: 1180px; border-radius: 84px; background: #0b141a; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+.ph::after { content: ""; position: absolute; inset: 0; border: 14px solid #2b2b34; border-radius: 84px; pointer-events: none; z-index: 30; }
+.ph > * { position: absolute; }
+.hd { left: 0; top: 0; width: 600px; height: 134px; background: #202c33; }
+.hd .av { position: absolute; left: 34px; top: 30px; width: 74px; height: 74px; border-radius: 50%; background: #e8006f; font-weight: 900; font-size: 40px; display: flex; align-items: center; justify-content: center; }
+.hd .nm { position: absolute; left: 128px; top: 22px; font-weight: 800; font-size: 44px; color: #e9edef; white-space: nowrap; }
+.hd .st { position: absolute; left: 128px; top: 76px; font-weight: 600; font-size: 34px; color: #8696a0; white-space: nowrap; }
+.bb { position: absolute; border-radius: 34px 34px 34px 8px; background: #202c33; color: #e9edef; font-weight: 600; font-size: 52px; line-height: 62px; padding: 12px 24px 0; white-space: nowrap; }
+.bb.out { border-radius: 34px 34px 8px 34px; background: #005c4b; }
+.bb .hr { position: absolute; right: 22px; bottom: 6px; font-weight: 600; font-size: 28px; line-height: 34px; color: #8696a0; display: flex; align-items: center; gap: 8px; }
+.bb.out .hr { color: #9bb8b1; }
+.bb.wrap { white-space: normal; }
+.tk path { stroke: #8696a0; }
+.chp { position: absolute; border-radius: 50px; display: flex; align-items: center; justify-content: center; gap: 14px; font-weight: 900; font-size: 50px; white-space: nowrap; }
+.chp.rojo { background: #ff3b30; color: #fff; } .chp.amar { background: #ffd600; color: #0b0b0f; } .chp.gris { background: #2a2a33; color: #fff; }
+.chp .tach { position: absolute; left: 6%; top: 50%; width: 88%; height: 9px; margin-top: -4px; background: #ff3b30; border-radius: 5px; transform-origin: 0 50%; transform: scaleX(0); }
+.inp { background: #202c33; border-radius: 46px; display: flex; align-items: center; padding: 0 30px; font-weight: 800; font-size: 50px; color: #e9edef; white-space: nowrap; }
+.kbbg { left: 0; top: 640px; width: 600px; height: 540px; background: #1f2c34; }
+.key { position: absolute; width: 50px; height: 80px; border-radius: 12px; background: #36454f; color: #e9edef; font-weight: 800; font-size: 40px; display: flex; align-items: center; justify-content: center; }
+.url { background: #202c33; border-radius: 45px; display: flex; align-items: center; gap: 14px; padding: 0 26px; font-weight: 700; font-size: 42px; color: #e9edef; white-space: nowrap; }
+.cd { position: absolute; background: #1b2a33; border-radius: 30px; }
+.cd .n1 { position: absolute; left: 30px; top: 0; height: 100%; display: flex; align-items: center; font-weight: 800; font-size: 50px; color: #fff; white-space: nowrap; }
+.cd .pr { position: absolute; right: 30px; top: 0; height: 100%; display: flex; align-items: center; font-weight: 900; font-size: 62px; color: #ffd600; white-space: nowrap; }
+.cd .lb { position: absolute; left: 30px; top: 16px; font-weight: 800; font-size: 38px; color: #ff6aa9; letter-spacing: .06em; white-space: nowrap; }
+.cd .hv { position: absolute; left: 30px; top: 66px; font-weight: 900; font-size: 48px; color: #fff; white-space: nowrap; }
+.wabtn { position: absolute; background: #25d366; border-radius: 70px; display: flex; align-items: center; justify-content: center; gap: 18px; font-weight: 900; font-size: 46px; color: #0b0b0f; white-space: nowrap; }
+#foto { position: absolute; border-radius: 56px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.55); background: #111; }
+#foto img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+#foto .ilus { position: absolute; left: 24px; top: 24px; height: 54px; padding: 0 20px; border-radius: 27px; background: #ffd600; color: #0b0b0f; font-weight: 900; font-size: 30px; letter-spacing: .06em; display: flex; align-items: center; }
+.pill { position: absolute; height: 130px; border-radius: 65px; background: #2a2a33; display: flex; align-items: center; gap: 22px; padding: 0 30px 0 17px; font-weight: 900; font-size: 44px; letter-spacing: .01em; white-space: nowrap; }
+.pill .hueco { width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,.35); flex: none; position: relative; }
+.pill .luz { position: absolute; inset: 0; border-radius: inherit; background: var(--rosa); opacity: 0; }
+.pill > span { position: relative; }
+.pill .num { color: #ffd600; }
+.cta { position: absolute; border-radius: 60px; background: #2a2a33; display: flex; align-items: center; justify-content: center; gap: 22px; font-weight: 900; white-space: nowrap; }
+.cta .luz { position: absolute; inset: 0; border-radius: inherit; background: var(--rosa); opacity: 0; }
+.cta > * { position: relative; }
+.cta .t1 { font-size: 64px; line-height: 1; } .cta .t2 { font-size: 44px; font-weight: 800; }
+/* palabras clave: capa fija sobre la cámara (la pelota queda detrás) */
+#kw { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.kwg { position: absolute; inset: 0; }
+.kwi { position: absolute; left: 400px; width: 280px; height: 280px; }
+.kwl { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900; color: #fff; line-height: 1; white-space: nowrap; letter-spacing: .01em; text-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.kwl b { color: #ffd600; font-weight: 900; }
+#nieve i { position: absolute; left: 0; top: 0; border-radius: 50%; background: #fff; }
+#estrellas i { position: absolute; left: 0; top: 0; width: 26px; height: 26px; }
+#garl { position: absolute; left: 0; top: 160px; width: 1080px; height: 140px; z-index: 6; pointer-events: none; }
+#garl .bu { position: absolute; width: 26px; height: 34px; border-radius: 13px 13px 15px 15px; margin-left: -13px; }
+.velo { z-index: 3; }
+#logo, #progreso { z-index: 7; } .rotulo { z-index: 7; display: none; } #subs { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 7; pointer-events: none; }
+#portada { position: absolute; inset: 0; z-index: 30; opacity: 0; background: #0b0b0f; overflow: hidden; }
+#portada .tt { position: absolute; left: 60px; font-weight: 900; font-size: 112px; line-height: 1; white-space: nowrap; letter-spacing: -.01em; }
+/* Impulso: contenedor del ícono escandaloso (impulso_fx.js) */
+.kwii { position: relative; width: 280px; height: 280px; transform-origin: 50% 50%; }
+#fx { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
